@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <!-- এই পেজ ইন্টারনেটে কিছুই পাঠাতে পারে না: ফাইল ও পাসওয়ার্ড শুধু আপনার ফোনের ভেতরেই থাকে -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+  <title>BE Code Lock — Bhagat Enterprise</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0b0f19; color: #f1f5f9; min-height: 100vh; display: flex; justify-content: center; padding: 16px 14px 40px; }
+    .card { width: 100%; max-width: 480px; background: #131a2a; border: 1px solid #27344f; border-radius: 20px; padding: 20px 16px 26px; }
+    h1 { font-size: 17px; text-align: center; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: #94a3b8; text-align: center; margin-bottom: 18px; line-height: 1.6; }
+    .step { margin-top: 16px; }
+    .step b { display: block; font-size: 14px; margin-bottom: 8px; color: #e2e8f0; }
+    .pick { display: block; width: 100%; background: #1b2845; border: 1.5px dashed #3b5998; color: #e2e8f0; border-radius: 12px; padding: 14px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; }
+    .ok { color: #34d399; } .bad { color: #f87171; } .warn { color: #fbbf24; }
+    input[type=password], input[type=text] { width: 100%; background: #162642; border: 2px solid #335289; border-radius: 12px; padding: 13px 14px; font-size: 16px; color: #fff; outline: none; }
+    input:focus { border-color: #6384ff; }
+    .row { position: relative; margin-bottom: 10px; }
+    .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: rgba(148,163,184,.18); border: none; color: #cbd5e1; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; }
+    .row input { padding-right: 46px; }
+    .msg { font-size: 13px; line-height: 1.6; margin-top: 8px; min-height: 18px; }
+    button.go { width: 100%; background: #1c03fc; color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 700; margin-top: 8px; }
+    button.go:disabled { opacity: .45; }
+    .done { background: #10241c; border: 1px solid #1f6f4d; border-radius: 12px; padding: 14px; margin-top: 16px; font-size: 13.5px; line-height: 1.7; }
+    .done h2 { font-size: 15px; margin-bottom: 6px; }
+    a.dl { display: block; text-align: center; margin-top: 10px; background: #059669; color: #fff; text-decoration: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+    .note { font-size: 12.5px; color: #94a3b8; line-height: 1.7; margin-top: 18px; border-top: 1px solid #27344f; padding-top: 12px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>🔒 BE Code Lock</h1>
+  <div class="sub">আপনার আসল <b>BE_Code_Finder_v2.html</b> ফাইলের কোড-তালিকা পাসওয়ার্ড দিয়ে তালাবদ্ধ করে <b>data.enc</b> ফাইল বানায়।<br>সব কাজ আপনার ফোনের ভেতরেই হয়, কিছু আপলোড হয় না।</div>
+
+  <div class="step">
+    <b>১) আসল ফাইলটা বেছে নিন</b>
+    <label class="pick" for="srcFile" id="pickLabel">📂 BE_Code_Finder_v2.html বেছে নিন</label>
+    <input type="file" id="srcFile" accept=".html,text/html" style="display:none" />
+    <div class="msg" id="fileMsg"></div>
+  </div>
+
+  <div class="step">
+    <b>২) পাসওয়ার্ড দিন (কমপক্ষে ১০ অক্ষর, ১২+ হলে আরও ভালো)</b>
+    <div class="row"><input type="password" id="pw1" placeholder="পাসওয়ার্ড" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" /><button type="button" class="eye" id="eye">👁</button></div>
+    <div class="row"><input type="password" id="pw2" placeholder="আবার একই পাসওয়ার্ড" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" /></div>
+    <div class="msg" id="pwMsg"></div>
+  </div>
+
+  <button class="go" id="goBtn" disabled>তালা দিন</button>
+  <div class="msg" id="goMsg"></div>
+
+  <div class="done" id="done" hidden>
+    <h2 class="ok">✓ তালাবদ্ধ ফাইল তৈরি হয়েছে</h2>
+    <div id="doneInfo"></div>
+    <a class="dl" id="dlLink" download="data.enc" href="#">⬇ data.enc ডাউনলোড করুন</a>
+    <div style="margin-top:10px;">
+      ফাইলের নাম ঠিক <b>data.enc</b> থাকতে হবে। ডাউনলোডে নাম <b>data(1).enc</b> হয়ে গেলে আগের ফাইলটা মুছে আবার ডাউনলোড করুন।<br>
+      পাসওয়ার্ড খাতায় লিখে রাখুন। ভুলে গেলে উদ্ধার করা যাবে না।
+    </div>
+  </div>
+
+  <div class="note">
+    কখনো আসল <b>BE_Code_Finder_v2.html</b> GitHub-এ আপলোড করবেন না। শুধু <b>data.enc</b> আপলোড হবে।
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ITER = 600000;
+  var $ = function (id) { return document.getElementById(id); };
+  var data = null;
+
+  function b64e(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function b64d(str) {
+    var s = atob(str), b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  function setMsg(id, text, cls) { var el = $(id); el.textContent = text; el.className = 'msg ' + (cls || ''); }
+
+  function extractCodeData(text) {
+    var m = /const\s+CODE_DATA\s*=\s*\[/.exec(text);
+    if (!m) throw new Error('এই ফাইলে CODE_DATA পাওয়া যায়নি। আসল BE_Code_Finder_v2.html বেছে নিন।');
+    var start = m.index + m[0].length - 1, depth = 0, inStr = false, esc = false;
+    for (var i = start; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === '[') depth++;
+      else if (ch === ']') {
+        depth--;
+        if (depth === 0) {
+          var arr = JSON.parse(text.slice(start, i + 1));
+          if (!Array.isArray(arr) || !arr.length) throw new Error('কোড-তালিকা খালি।');
+          for (var k = 0; k < arr.length; k++) {
+            if (!arr[k] || typeof arr[k].c !== 'string' || typeof arr[k].s !== 'string') throw new Error('তালিকার ' + (k + 1) + ' নম্বর লাইন ঠিক নেই।');
+          }
+          return arr;
+        }
+      }
+    }
+    throw new Error('কোড-তালিকা শেষ পর্যন্ত পড়া যায়নি।');
+  }
+
+  async function deriveKey(pw, salt, usages) {
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pw).normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, usages);
+  }
+
+  function check() {
+    var p1 = $('pw1').value, p2 = $('pw2').value, ok = !!data;
+    var msg = '', cls = '';
+    if (p1.length === 0) { ok = false; }
+    else if (p1.length < 8) { ok = false; msg = 'আরও লম্বা দিন (কমপক্ষে ১০ অক্ষর)।'; cls = 'bad'; }
+    else if (p1.length < 10) { msg = 'চলবে, তবে ১০+ অক্ষর রাখুন।'; cls = 'warn'; }
+    else { msg = 'দৈর্ঘ্য ঠিক আছে' + (p1.length >= 12 ? ' (ভালো)।' : '।'); cls = 'ok'; }
+    if (/bhagat|enterprise/i.test(p1)) { msg += ' দোকানের নাম পাসওয়ার্ডে রাখবেন না।'; cls = 'warn'; }
+    if (p1 && p2 && p1 !== p2) { ok = false; msg = 'দুটো পাসওয়ার্ড মিলছে না।'; cls = 'bad'; }
+    else if (p1 && !p2) { ok = false; }
+    setMsg('pwMsg', msg, cls);
+    $('goBtn').disabled = !ok;
+  }
+
+  $('eye').addEventListener('click', function () {
+    var t = $('pw1').type === 'password' ? 'text' : 'password';
+    $('pw1').type = t; $('pw2').type = t;
+  });
+  $('pw1').addEventListener('input', check);
+  $('pw2').addEventListener('input', check);
+
+  $('srcFile').addEventListener('change', async function (e) {
+    var f = e.target.files && e.target.files[0];
+    data = null; $('done').hidden = true;
+    if (!f) { check(); return; }
+    try {
+      data = extractCodeData(await f.text());
+      $('pickLabel').textContent = '📂 ' + f.name;
+      setMsg('fileMsg', '✓ ' + data.length + ' টি কোড পাওয়া গেছে।', 'ok');
+    } catch (err) {
+      setMsg('fileMsg', err.message || 'ফাইল পড়া যায়নি।', 'bad');
+    }
+    check();
+  });
+
+  $('goBtn').addEventListener('click', async function () {
+    if (!data) return;
+    if (!window.crypto || !crypto.subtle) { setMsg('goMsg', 'এই পেজ https লিংকে খুলতে হবে।', 'bad'); return; }
+    var pw = $('pw1').value;
+    $('goBtn').disabled = true; $('done').hidden = true;
+    setMsg('goMsg', 'তালা দেওয়া হচ্ছে… ১০–২০ সেকেন্ড লাগতে পারে, অপেক্ষা করুন।', '');
+    await new Promise(function (r) { setTimeout(r, 50); });
+    try {
+      var salt = crypto.getRandomValues(new Uint8Array(16));
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      var json = JSON.stringify(data);
+      var key = await deriveKey(pw, salt, ['encrypt']);
+      var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(json));
+      var pkg = { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: b64e(salt), iv: b64e(iv), ct: b64e(ct) };
+
+      // verify exactly the way the app will open it
+      setMsg('goMsg', 'যাচাই করা হচ্ছে…', '');
+      await new Promise(function (r) { setTimeout(r, 30); });
+      var key2 = await deriveKey(pw, b64d(pkg.salt), ['decrypt']);
+      var back = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(pkg.iv) }, key2, b64d(pkg.ct));
+      if (new TextDecoder().decode(back) !== json) throw new Error('যাচাই মেলেনি');
+
+      var blob = new Blob([JSON.stringify(pkg)], { type: 'application/octet-stream' });
+      var a = $('dlLink');
+      if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+      a.href = URL.createObjectURL(blob); a.dataset.url = a.href;
+      $('doneInfo').textContent = data.length + ' টি কোড তালাবদ্ধ হয়েছে ও যাচাই হয়েছে (আকার ' + Math.round(blob.size / 1024) + ' KB)।';
+      $('done').hidden = false;
+      setMsg('goMsg', '', '');
+      $('pw1').value = ''; $('pw2').value = '';
+      data = null;
+      $('pickLabel').textContent = '📂 আবার তালা দিতে হলে ফাইল নতুন করে বেছে নিন';
+      setMsg('fileMsg', '', '');
+    } catch (err) {
+      setMsg('goMsg', 'তালা দেওয়া যায়নি: ' + (err && err.message ? err.message : 'অজানা সমস্যা'), 'bad');
+      $('goBtn').disabled = false;
+    }
+    check();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,1591 +1,1559 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bhagat Enterprise | Tiles, Marble, Granite & Heavy Sanitaryware Since 2008 - Khardaha, Kolkata</title>
-    <meta name="description" content="Trusted since 2008. Retail & wholesale supplier of Wall & Floor Tiles, Marble, Granite, Heavy Sanitaryware, Wallpapers, Floor Mats, Adhesives & Full Contract Installation at Rahara Bazar, Haripukur More, Khardaha, Kolkata - 700118.">
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        alabaster: {
-                            50: '#FAF9F6',
-                            100: '#F4F1EA',
-                            200: '#E8E2D5',
-                            300: '#D5CBB8',
-                        },
-                        slatestone: {
-                            800: '#1E2229',
-                            900: '#14171C',
-                            950: '#0D0F12',
-                        },
-                        brass: {
-                            500: '#B8863B',
-                            600: '#9E6F2B',
-                            700: '#7D561E',
-                            100: '#F7EFE2',
-                        },
-                        terracotta: {
-                            500: '#C0563B',
-                            600: '#A3432B',
-                        }
-                    },
-                    boxShadow: {
-                        'architectural': '0 20px 40px -15px rgba(20, 23, 28, 0.08)',
-                        'card-hover': '0 25px 50px -12px rgba(20, 23, 28, 0.14)',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>BE Code Finder — Bhagat Enterprise</title>
+  <!-- OCR engine (cached by the service worker for offline use) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <style>
 
-    <style>
-        /* Custom Architectural SVG Backgrounds & Stone Patterns */
-        .bg-architectural-grid {
-            background-image: 
-                linear-gradient(to right, rgba(20, 23, 28, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(20, 23, 28, 0.04) 1px, transparent 1px);
-            background-size: 48px 48px;
-        }
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-input: #1a2336;
+      --bg-box: #161f33;
+      --border-subtle: #27344f;
+      --border-focus: #4f6df5;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #1c03fc;
+      --accent-blue-hover: #2d16ff;
+      --success-green: #10b981;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
 
-        .stone-texture-overlay {
-            background-image: radial-gradient(rgba(184, 134, 59, 0.12) 1px, transparent 0);
-            background-size: 20px 20px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F4F1EA;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #C4B8A3;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #9E6F2B;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 14px 36px;
+    }
 
-        /* Active Filter Tab */
-        .tab-active {
-            background-color: #14171C;
-            color: #FAF9F6;
-            border-color: #14171C;
-        }
-        
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-fade-up {
-            animation: fadeUp 0.35s ease-out forwards;
-        }
-    </style>
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px 16px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(39, 52, 79, 0.6);
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* Scanner Section Above BE CODE */
+    .scanner-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .scan-trigger-btn {
+      background: linear-gradient(135deg, #1b2845, #152038);
+      border: 1.5px solid #3b5998;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .scan-trigger-btn:hover {
+      border-color: #6384ff;
+      background: #1f2f52;
+    }
+
+    .scan-trigger-btn:active {
+      transform: scale(0.97);
+    }
+
+    .scan-trigger-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #60a5fa;
+    }
+
+    /* Top BE CODE Section */
+    .search-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .main-label {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .be-input {
+      width: 100%;
+      background: linear-gradient(145deg, #162642, #111c33);
+      border: 2px solid #335289;
+      border-radius: 12px;
+      padding: 13px 40px 13px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.4px;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .be-input::placeholder {
+      color: #8ba3c7;
+      font-weight: 500;
+      font-size: 14.5px;
+    }
+
+    .be-input:focus {
+      border-color: #6384ff;
+      box-shadow: 0 0 0 3px rgba(99, 132, 255, 0.22);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(148, 163, 184, 0.18);
+      border: none;
+      color: #cbd5e1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    /* Autocomplete Dropdown */
+    .suggestions-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #172035;
+      border: 1px solid #364970;
+      border-radius: 12px;
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .suggestions-list.open {
+      display: block;
+    }
+
+    .suggestion-item {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(54, 73, 112, 0.35);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: #233252;
+    }
+
+    .sug-code {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .sug-meta {
+      font-size: 11.5px;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .status-hint {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 16px;
+      text-align: center;
+    }
+
+    .status-hint.found {
+      color: #34d399;
+    }
+
+    .status-hint.not-found {
+      color: #f87171;
+    }
+
+    /* 2-Column Output Grid */
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 12px;
+      margin-bottom: 24px;
+    }
+
+    .grid-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .output-box {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg-box);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .output-box.has-value {
+      border-color: #384c75;
+      background: #19243b;
+    }
+
+    .output-box.empty-val {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Bottom Centered Copy Draft Section */
+    .draft-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(39, 52, 79, 0.6);
+    }
+
+    .draft-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .draft-box {
+      width: 100%;
+      max-width: 340px;
+      min-height: 48px;
+      background: #101726;
+      border: 1.5px solid #364a72;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+      user-select: all;
+    }
+
+    .draft-box.empty-val {
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+
+    .copy-btn {
+      background-color: #1c03fc;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 12px 38px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(28, 3, 252, 0.42);
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 140px;
+    }
+
+    .copy-btn:hover {
+      background-color: #2912ff;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copy-btn.copied {
+      background-color: #059669;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+    }
+
+    /* Scanner Modal Overlay */
+    .scanner-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.94);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .scanner-modal.open {
+      display: flex;
+    }
+
+    .scanner-card {
+      width: 100%;
+      max-width: 440px;
+      background: #131a2a;
+      border: 1px solid #33466d;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .scanner-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .scanner-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .close-modal-btn {
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #2e4066;
+      margin-bottom: 12px;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Target Focus Box Overlay for Catalogue BE Code */
+    .scan-guide-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.62) 100%);
+    }
+
+    .scan-target-box {
+      width: 84%;
+      height: 64px;
+      border: 2.5px solid #38bdf8;
+      border-radius: 10px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42), 0 0 16px rgba(56, 189, 248, 0.55);
+      position: relative;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 50%;
+      height: 2px;
+      background: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 8px #38bdf8;
+      animation: scanPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scanPulse {
+      0%, 100% { transform: translateY(-16px); opacity: 0.5; }
+      50% { transform: translateY(16px); opacity: 1; }
+    }
+
+    .scan-guide-text {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 4px 10px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .scan-status {
+      font-size: 13px;
+      color: #93c5fd;
+      text-align: center;
+      min-height: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .scan-status.error {
+      color: #f87171;
+    }
+
+    .scanner-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .capture-btn {
+      flex: 1;
+      background: #1c03fc;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28, 3, 252, 0.45);
+    }
+
+    .capture-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .upload-photo-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #3b4f78;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .suggestions-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .suggestions-list::-webkit-scrollbar-track {
+      background: #131a2a;
+    }
+    .suggestions-list::-webkit-scrollbar-thumb {
+      background: #33466d;
+      border-radius: 4px;
+    }
+  
+
+    /* ===== additions ===== */
+    [hidden] { display: none !important; }
+    .video-viewport { height: 270px; }
+    .scanner-card { max-height: 96vh; overflow-y: auto; }
+    .scanner-actions { flex-wrap: wrap; }
+    .scanner-actions .capture-btn { flex: 1 1 60%; }
+    .scanner-actions .upload-photo-btn { flex: 1 1 30%; text-align: center; }
+
+    .lock-title { font-size: 16px; font-weight: 800; text-align: center; margin-bottom: 6px; color: #e2e8f0; }
+    .lock-sub { font-size: 13px; color: var(--text-secondary); text-align: center; margin-bottom: 16px; line-height: 1.55; }
+    .lock-msg { min-height: 20px; margin-top: 12px; font-size: 13.5px; text-align: center; color: #f87171; line-height: 1.5; }
+    .lock-msg.ok { color: #34d399; }
+    .remember-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; font-size: 13.5px; color: var(--text-secondary); }
+    .remember-row input { width: 18px; height: 18px; }
+    .eye-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: rgba(148,163,184,0.18); border: none; color: #cbd5e1; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+    #lockScreen .be-input { padding-right: 44px; }
+
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    .chip { font-size: 11px; color: var(--text-muted); text-align: left; }
+    .chip.ok { color: #34d399; }
+    .chip.warn { color: #fbbf24; }
+    .mini-btn { background: rgba(148,163,184,0.14); border: 1px solid #33466d; color: #cbd5e1; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .scan-raw { width: 100%; font-size: 11.5px; color: #64748b; text-align: center; min-height: 14px; margin-bottom: 8px; word-break: break-all; font-family: monospace; }
+    .cand-list { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 170px; overflow-y: auto; }
+    .cand-btn { background: #1b2845; border: 1px solid #3b5998; border-radius: 10px; padding: 9px 12px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: left; }
+    .cand-btn:active { background: #233252; }
+    .cand-btn .sug-meta { font-weight: 500; }
+
+    #photoStage { display: none; width: 100%; margin-bottom: 8px; }
+    #photoStage.open { display: block; }
+    #photoCanvas { width: 100%; display: block; border-radius: 12px; border: 1.5px solid #2e4066; background: #000; touch-action: none; }
+    .photo-hint { font-size: 12.5px; color: #93c5fd; text-align: center; margin: 8px 0; font-weight: 600; }
+  </style>
 </head>
-<body class="bg-alabaster-50 text-slatestone-900 font-sans antialiased selection:bg-brass-500 selection:text-white overflow-x-hidden">
+<body>
 
-    <!-- Top Architectural Info Bar -->
-    <div class="bg-slatestone-950 text-alabaster-200 text-xs py-2.5 px-4 border-b border-slatestone-800">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
-                <span class="inline-flex items-center gap-1.5 text-brass-500 font-medium">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Rahara Bazar, Haripukur More, Khardaha, Kolkata - 700118
-                </span>
-                <span class="hidden md:inline text-slate-600">|</span>
-                <span class="text-alabaster-300">Est. 2008 • Serving Over Nearly Two Decades</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:+918902529548" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-brass-500 transition-colors">
-                    <svg class="w-3.5 h-3.5 text-brass-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    +91 8902529548 (Office)
-                </a>
-            </div>
+  <!-- ================= Unlock screen ================= -->
+  <div id="lockScreen" class="app-container">
+    <div class="brand-header">
+      <div class="brand-title">Bhagat Enterprise • Code Finder</div>
+    </div>
+    <div class="lock-title">🔒 পাসওয়ার্ড দিন</div>
+    <div id="lockSub" class="lock-sub">ডেটা লোড হচ্ছে…</div>
+
+    <form id="unlockForm" hidden>
+      <div class="search-section" style="margin-bottom:0;">
+        <div class="input-wrapper">
+          <input type="password" id="pwInput" class="be-input" placeholder="পাসওয়ার্ড" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+          <button type="button" id="eyeBtn" class="eye-btn" aria-label="Show password">👁</button>
         </div>
+      </div>
+      <label class="remember-row"><input type="checkbox" id="rememberChk" checked /> এই ফোনে মনে রাখো</label>
+      <div style="display:flex;justify-content:center;">
+        <button type="submit" id="unlockBtn" class="copy-btn">খুলুন</button>
+      </div>
+    </form>
+
+    <div id="lockMsg" class="lock-msg"></div>
+    <div style="display:flex;justify-content:center;margin-top:8px;">
+      <button type="button" id="retryBtn" class="upload-photo-btn" hidden>আবার চেষ্টা করুন</button>
+    </div>
+  </div>
+
+  <!-- ================= Main app ================= -->
+  <div id="appContainer" class="app-container" hidden>
+    <div class="brand-header">
+      <div class="brand-title">Bhagat Enterprise • Code Finder</div>
+      <div class="header-row">
+        <span id="offlineChip" class="chip"></span>
+        <button type="button" id="lockBtn" class="mini-btn">🔒 Lock</button>
+      </div>
     </div>
 
-    <!-- Sticky Clean Architectural Header -->
-    <header class="sticky top-0 z-40 bg-alabaster-50/95 backdrop-blur-md border-b border-alabaster-200 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-slatestone-900 flex items-center justify-center shadow-md group-hover:bg-brass-600 transition-colors duration-300 relative overflow-hidden">
-                        <svg class="w-7 h-7 text-alabaster-50" viewBox="0 0 36 36" fill="none">
-                            <rect x="4" y="4" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="2.2"/>
-                            <rect x="20" y="4" width="12" height="12" rx="1.5" stroke="#B8863B" stroke-width="2.2"/>
-                            <rect x="4" y="20" width="12" height="12" rx="1.5" stroke="#B8863B" stroke-width="2.2"/>
-                            <path d="M20 20H32V32H20V20Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slatestone-900">BHAGAT</span>
-                            <span class="font-display font-semibold text-xl sm:text-2xl tracking-tight text-brass-600">ENTERPRISE</span>
-                        </div>
-                        <div class="flex items-center gap-2 -mt-0.5">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-brass-700">Trusted Since 2008</span>
-                            <span class="text-[10px] uppercase tracking-widest text-slate-400 hidden sm:inline">• Retail & Wholesale</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
-                    <a href="#home" class="hover:text-brass-600 transition-colors py-2">Home</a>
-                    <a href="#collections" class="hover:text-brass-600 transition-colors py-2">Collections</a>
-                    <a href="#full-contract" class="hover:text-brass-600 transition-colors py-2 flex items-center gap-1.5">
-                        <span>Full Contract</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-terracotta-500/15 text-terracotta-600 rounded-md">Turnkey</span>
-                    </a>
-                    <a href="#granite-stone" class="hover:text-brass-600 transition-colors py-2">Marble & Granite</a>
-                    <a href="#calculator" class="hover:text-brass-600 transition-colors py-2">Tile Calculator</a>
-                    <a href="#contact" class="hover:text-brass-600 transition-colors py-2">Contact</a>
-                </nav>
-
-                <!-- Desktop CTA Buttons -->
-                <div class="hidden sm:flex items-center gap-3">
-                    <a href="https://wa.me/918902529548?text=Hello%20Bhagat%20Enterprise%2C%20I%20would%20like%20to%20enquire%20about%20tiles%2C%20marble%2C%20granite%2C%20sanitaryware%2C%20or%20full%20contract%20installation." target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition-all">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                        <span>WhatsApp</span>
-                    </a>
-                    <a href="tel:+918902529548" class="hidden xl:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slatestone-900 hover:bg-brass-600 text-white text-sm font-semibold transition-colors">
-                        <span>+91 8902529548 (Office)</span>
-                    </a>
-                </div>
-
-                <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-alabaster-300 text-slatestone-900 hover:bg-alabaster-100 transition-colors">
-                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-alabaster-50 border-b border-alabaster-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
-            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">Home</a>
-            <a href="#collections" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">All Collections</a>
-            <a href="#full-contract" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">
-                <span>Full Contract (Material + Installation)</span>
-                <span class="px-2 py-0.5 text-xs font-bold bg-terracotta-500/15 text-terracotta-600 rounded-md">Turnkey</span>
-            </a>
-            <a href="#granite-stone" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">Marble, Granite & Natural Stones</a>
-            <a href="#calculator" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">
-                <span>Tile & Box Area Calculator</span>
-                <span class="px-2 py-0.5 text-xs font-bold bg-brass-100 text-brass-700 rounded-md">Tool</span>
-            </a>
-            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slatestone-900 hover:bg-alabaster-200/70">Contact & Showroom Map</a>
-            <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a href="tel:+918902529548" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-slatestone-900 text-white font-semibold text-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    +91 8902529548 (Office)
-                </a>
-                <a href="https://wa.me/918902529548?text=Hello%20Bhagat%20Enterprise%2C%20I%20want%20to%20enquire%20about%20building%20materials." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-700 text-white font-semibold text-sm">
-                    WhatsApp Office
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section id="home" class="relative bg-architectural-grid pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden border-b border-alabaster-200">
-        <!-- Ambient Architectural Glow -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brass-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-terracotta-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Left Copy Column -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-alabaster-300 shadow-sm">
-                        <span class="w-2 h-2 rounded-full bg-brass-500"></span>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slatestone-900">Est. 2008 • Nearly Two Decades of Trusted Service</span>
-                        <span class="text-slate-300 hidden sm:inline">•</span>
-                        <span class="text-xs font-semibold text-brass-700">Retail, Wholesale & Full Contract</span>
-                    </div>
-
-                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] text-slatestone-900 leading-[1.12] tracking-tight">
-                        Architectural <span class="text-brass-600">Tiles, Marble, Granite</span> & Heavy Sanitaryware.
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-                        Trusted by homeowners, architects, and builders since <strong class="font-semibold text-slatestone-900">2008</strong>—serving <strong class="font-semibold text-slatestone-900">Khardaha, Rahara, North 24 Parganas & beyond</strong> for nearly two decades. From premium material supply to <strong class="font-semibold text-slatestone-900">complete turnkey installation under one roof</strong>, we deliver unmatched quality and value.
-                    </p>
-
-                    <!-- Primary CTAs -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                        <a href="#collections" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-slatestone-900 hover:bg-brass-600 text-white font-semibold text-base shadow-architectural transition-all duration-300">
-                            <span>Explore Collections</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </a>
-                        <a href="#full-contract" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-alabaster-100 text-slatestone-900 border border-alabaster-300 font-semibold text-base shadow-sm transition-all">
-                            <svg class="w-5 h-5 text-brass-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                            <span>Full Contract Services</span>
-                        </a>
-                    </div>
-
-                    <!-- 3 Key Value Highlights -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-alabaster-200">
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                            <div>
-                                <h2 class="font-display font-bold text-sm text-slatestone-900">Since 2008 (18+ Years)</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Nearly two decades of customer trust</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                            </div>
-                            <div>
-                                <h2 class="font-display font-bold text-sm text-slatestone-900">Material + Skilled Masons</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Complete turnkey execution available</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-lg bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                            </div>
-                            <div>
-                                <h2 class="font-display font-bold text-sm text-slatestone-900">Wide Regional Delivery</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">North 24 Parganas & outstation sites</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Architectural Material Composition Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-alabaster-200 shadow-architectural relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold uppercase tracking-widest text-brass-700 bg-brass-100 px-3 py-1 rounded-full">Showroom Material Palette</span>
-                            <span class="text-xs font-semibold text-slate-500">Est. 2008 • Khardaha</span>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3.5">
-                            <!-- Card 1: Johnson & First-Grade Local Tiles -->
-                            <div class="rounded-2xl overflow-hidden border border-alabaster-200 bg-alabaster-100 p-4 flex flex-col justify-between h-44 relative group">
-                                <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 200 200" fill="none">
-                                    <path d="M-20 40 Q 60 80, 140 20 T 240 90" stroke="#B8863B" stroke-width="1.5" fill="none"/>
-                                    <path d="M-10 120 Q 90 90, 160 160 T 230 140" stroke="#94A3B8" stroke-width="1" fill="none"/>
-                                    <path d="M30 -10 Q 80 100, 40 210" stroke="#CBD5E1" stroke-width="1.2" fill="none"/>
-                                </svg>
-                                <span class="relative z-10 text-[11px] font-bold uppercase tracking-wider text-brass-700">Johnson & 1st Grade</span>
-                                <div class="relative z-10">
-                                    <p class="font-display font-bold text-slatestone-900 text-base">Wall & Floor Tiles</p>
-                                    <p class="text-xs text-slate-600">GVT, PGVT, 4×2 ft & E-Slabs</p>
-                                </div>
-                            </div>
-
-                            <!-- Card 2: Markino & Galaxy Granite -->
-                            <div class="rounded-2xl overflow-hidden bg-slatestone-900 text-white p-4 flex flex-col justify-between h-44 relative">
-                                <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 200 200" fill="none">
-                                    <path d="M0 30 L200 110 M0 85 L200 165 M40 0 L180 200" stroke="#F8FAFC" stroke-width="1.2" stroke-dasharray="6 4"/>
-                                    <circle cx="50" cy="60" r="1.5" fill="#B8863B"/>
-                                    <circle cx="140" cy="40" r="2" fill="#B8863B"/>
-                                    <circle cx="110" cy="140" r="1.5" fill="#B8863B"/>
-                                </svg>
-                                <span class="relative z-10 text-[11px] font-bold uppercase tracking-wider text-brass-500">Natural Stone Yard</span>
-                                <div class="relative z-10">
-                                    <p class="font-display font-bold text-white text-base">Marble & Granite</p>
-                                    <p class="text-xs text-slate-300">Markino, Galaxy & Indian Marbles</p>
-                                </div>
-                            </div>
-
-                            <!-- Card 3: Heavy Sanitaryware -->
-                            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100 via-orange-50 to-stone-200 border border-amber-200/70 p-4 flex flex-col justify-between h-40 relative">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Parryware • Lifon • ARBO</span>
-                                <div>
-                                    <p class="font-display font-bold text-slatestone-900 text-base">Heavy Sanitaryware</p>
-                                    <p class="text-xs text-slate-700">Commodes, Basins & Urinals</p>
-                                </div>
-                            </div>
-
-                            <!-- Card 4: Decor & Adhesives -->
-                            <div class="rounded-2xl overflow-hidden bg-alabaster-100 border border-alabaster-300 p-4 flex flex-col justify-between h-40 relative">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">Complete Ecosystem</span>
-                                <div>
-                                    <p class="font-display font-bold text-slatestone-900 text-base">Wallpapers, Mats & Epoxy</p>
-                                    <p class="text-xs text-slate-600">Adhesives, Putty & More</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 pt-4 border-t border-alabaster-200 flex items-center justify-between text-xs text-slate-600">
-                            <span>Retail, Wholesale & Complete Installation</span>
-                            <a href="#calculator" class="font-semibold text-brass-700 hover:underline">Estimate Tile Boxes →</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- STRATEGIC BRAND & QUALITY PARTNER SHOWCASE -->
-    <section class="bg-white border-b border-alabaster-200 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-alabaster-200 pb-4">
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-brass-700">Available Brands & Selected Quality Collections</p>
-                    <h2 class="font-display font-bold text-lg sm:text-xl text-slatestone-900 mt-0.5">Curated National Brands & High-Grade Reliable Local Collections</h2>
-                </div>
-                <span class="text-xs text-slate-500">Direct supply for dependable quality, ready stock & best value</span>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- Tiles Brand Positioning Card -->
-                <div class="p-5 rounded-2xl bg-alabaster-50 border border-alabaster-200 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slatestone-900">Wall & Floor Tiles Portfolio</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-brass-100 text-brass-700 text-[11px] font-bold">Core Specialty</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1.5 rounded-lg bg-slatestone-900 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
-                            ★ JOHNSON (Primary Brand Partner)
-                        </span>
-                        <span class="px-3.5 py-1.5 rounded-lg bg-brass-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
-                            ★ High-Quality First-Grade Reliable Local Brands
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        We specialize in <strong class="text-slatestone-900">Johnson</strong> branded tiles alongside handpicked <strong class="text-slatestone-900">High-Quality First-Grade Reliable Local Collections</strong>—delivering superior glaze strength, exact calibration, ready stock, and unbeatable value. Additional brands including <span class="font-medium text-slatestone-800">Kajaria, Somany, AGL, Nitco, RAK Ceramics & Others</span> are also arranged on requirement.
-                    </p>
-                </div>
-
-                <!-- Heavy Sanitaryware Brand Positioning Card -->
-                <div class="p-5 rounded-2xl bg-alabaster-50 border border-alabaster-200 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slatestone-900">Heavy Sanitaryware & Ceramic Fixtures</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Ready Depot Stock</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1.5 rounded-lg bg-slatestone-900 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
-                            ★ PARRYWARE
-                        </span>
-                        <span class="px-3.5 py-1.5 rounded-lg bg-slatestone-800 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
-                            ★ LIFON (Branded Ceramic Series)
-                        </span>
-                        <span class="px-3.5 py-1.5 rounded-lg bg-brass-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
-                            ★ ARBO (Govt. Registered Value Brand)
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Choose from trusted national brands <strong class="text-slatestone-900">Parryware</strong> and <strong class="text-slatestone-900">Lifon</strong>, or opt for <strong class="text-slatestone-900">ARBO</strong>—a Government-registered sanitaryware brand with nearby depot support offering dependable everyday durability at a significantly lower, budget-friendly price point.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PRODUCT COLLECTIONS SECTION (Interactive 6-Tab Filterable Showcase) -->
-    <section id="collections" class="py-16 lg:py-24 bg-alabaster-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brass-700">Curated Showroom Range</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatestone-900 mt-1.5">
-                        Explore Our Product Collections
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
-                        Filter across our complete range of tiles, natural stones, heavy ceramic sanitaryware, wallpapers, floor mats, adhesives, epoxy, and building essentials.
-                    </p>
-                </div>
-
-                <!-- Search / Filter Input -->
-                <div class="w-full md:w-72">
-                    <div class="relative">
-                        <input type="text" id="collection-search" placeholder="Search Johnson, ARBO, Markino, size..." 
-                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500 transition-colors">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Exact 6 Category Filter Tabs -->
-            <div class="flex flex-wrap gap-2.5 mb-8" role="tablist">
-                <button data-category="all" class="category-tab tab-active px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    All Collections
-                </button>
-                <button data-category="wall-floor-tiles" class="category-tab bg-white text-slate-700 hover:bg-alabaster-100 px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    Wall & Floor Tiles
-                </button>
-                <button data-category="marble-granite" class="category-tab bg-white text-slate-700 hover:bg-alabaster-100 px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    Marble, Granite & Natural Stones
-                </button>
-                <button data-category="heavy-sanitaryware" class="category-tab bg-white text-slate-700 hover:bg-alabaster-100 px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    Heavy Sanitaryware
-                </button>
-                <button data-category="wallpaper-floormat" class="category-tab bg-white text-slate-700 hover:bg-alabaster-100 px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    Wallpaper & Floor Mat
-                </button>
-                <button data-category="adhesive-epoxy" class="category-tab bg-white text-slate-700 hover:bg-alabaster-100 px-4 py-2.5 rounded-xl border border-alabaster-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                    Adhesive, Epoxy & Others
-                </button>
-            </div>
-
-            <!-- Dynamic Product Grid -->
-            <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated by JavaScript -->
-            </div>
-
-            <!-- Empty Search State -->
-            <div id="collections-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-alabaster-200">
-                <p class="font-display font-bold text-lg text-slatestone-900">No matching products found</p>
-                <p class="text-sm text-slate-500 mt-1">Try clearing your search or switching category tabs.</p>
-                <button id="reset-filters-btn" class="mt-4 px-5 py-2 rounded-xl bg-slatestone-900 text-white text-sm font-semibold cursor-pointer">Reset Filters</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMPLETE MATERIAL + INSTALLATION (FULL CONTRACT SERVICE) SECTION -->
-    <section id="full-contract" class="py-16 lg:py-24 bg-white border-y border-alabaster-200 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-alabaster-100 via-alabaster-50 to-brass-100/50 rounded-3xl p-6 sm:p-10 lg:p-12 border border-alabaster-300 shadow-architectural">
-                <div class="grid lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left Narrative & Benefits -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slatestone-900 text-brass-500 text-xs font-bold uppercase tracking-wider">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            One-Roof Turnkey Execution
-                        </div>
-
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatestone-900 leading-tight">
-                            Complete Material + Installation <span class="text-brass-600">(Full Contract Service)</span>
-                        </h2>
-
-                        <p class="text-slate-700 text-base leading-relaxed">
-                            Why run around to <strong>10 different shops</strong> and coordinate separate contractors for 10 different items? At <strong>Bhagat Enterprise</strong>, we provide both premium building materials and <strong>experienced, skilled in-house masons & installers</strong>—delivering your entire project professionally under one roof.
-                        </p>
-
-                        <!-- Available Skilled Technicians Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">Tile Masons</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">Marble Craftsmen</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">Granite Fitters</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">Wallpaper Installers</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">Floor Mat Specialists</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white border border-alabaster-200 flex items-center gap-2.5 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brass-600 shrink-0"></span>
-                                <span class="text-xs sm:text-sm font-bold text-slatestone-900">& Allied Finishing</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
-                            <a href="https://wa.me/918902529548?text=Hello%20Bhagat%20Enterprise%2C%20I%20am%20interested%20in%20a%20Full%20Contract%20(Material%20%2B%20Installation)%20project.%20Please%20arrange%20a%20discussion." target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-slatestone-900 hover:bg-brass-600 text-white font-bold text-sm shadow-md transition-colors">
-                                <span>Book Full Contract Consultation</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                            </a>
-                            <a href="tel:+918902529548" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white hover:bg-alabaster-100 text-slatestone-900 border border-alabaster-300 font-bold text-sm transition-colors">
-                                <span>Call +91 8902529548 (Office)</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Right 3-Pillar Customer Advantage Card -->
-                    <div class="lg:col-span-5 bg-slatestone-900 text-white rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-                        <span class="text-xs font-bold uppercase tracking-widest text-brass-500">Why Choose Full Contract?</span>
-                        <h3 class="font-display font-bold text-2xl text-white">Zero Hassle. Single-Point Accountability.</h3>
-
-                        <div class="space-y-4 pt-2">
-                            <div class="p-4 rounded-2xl bg-slatestone-800 border border-slate-700/80 flex items-start gap-3.5">
-                                <div class="w-8 h-8 rounded-lg bg-brass-500/20 text-brass-500 flex items-center justify-center font-display font-bold text-sm shrink-0">1</div>
-                                <div>
-                                    <h4 class="font-display font-bold text-base text-white">Saves Valuable Time</h4>
-                                    <p class="text-xs text-slate-300 mt-1">No visiting ten separate markets for tiles, granite, adhesives, wallpapers, and labor—everything is coordinated seamlessly from one showroom.</p>
-                                </div>
-                            </div>
-
-                            <div class="p-4 rounded-2xl bg-slatestone-800 border border-slate-700/80 flex items-start gap-3.5">
-                                <div class="w-8 h-8 rounded-lg bg-brass-500/20 text-brass-500 flex items-center justify-center font-display font-bold text-sm shrink-0">2</div>
-                                <div>
-                                    <h4 class="font-display font-bold text-base text-white">Eliminates Site Harassment</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Professional planning, accurate measurement, material-to-mason compatibility, and supervised execution with zero blame-game between supplier and installer.</p>
-                                </div>
-                            </div>
-
-                            <div class="p-4 rounded-2xl bg-slatestone-800 border border-slate-700/80 flex items-start gap-3.5">
-                                <div class="w-8 h-8 rounded-lg bg-brass-500/20 text-brass-500 flex items-center justify-center font-display font-bold text-sm shrink-0">3</div>
-                                <div>
-                                    <h4 class="font-display font-bold text-base text-white">Reduces Overall Project Cost</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Bundled package pricing, minimal material wastage, and accurate adhesive/grout estimation help you save money across the complete job.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- MARBLE, GRANITE & NATURAL STONE CATALOG -->
-    <section id="granite-stone" class="py-16 lg:py-24 bg-slatestone-900 text-alabaster-50 relative overflow-hidden">
-        <div class="absolute inset-0 stone-texture-overlay pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brass-500">Natural Stone Yard & Slabs</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
-                        Marble, Granite & Natural Stones
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-                        Precision-cut granite slabs, kitchen countertops, staircase risers, door frames, and classic Indian marbles available in custom thicknesses, mirror-polished finishes, and full-contract fitting.
-                    </p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3.5 py-1.5 rounded-lg bg-slatestone-800 border border-slate-700 text-xs font-medium text-alabaster-200">Custom Slab Sizing</span>
-                    <span class="px-3.5 py-1.5 rounded-lg bg-slatestone-800 border border-slate-700 text-xs font-medium text-alabaster-200">Material + Fitting Available</span>
-                </div>
-            </div>
-
-            <!-- Interactive Granite & Stone Cards Grid -->
-            <div id="granite-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-                <!-- Populated by JS -->
-            </div>
-
-            <!-- Bottom Stone Advisory Banner -->
-            <div class="mt-12 rounded-2xl bg-slatestone-800/90 border border-slate-700/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="space-y-1.5 text-center md:text-left">
-                    <h3 class="font-display font-bold text-xl text-white">Need Full Slabs or Complete Granite/Marble Fitting for Kitchens & Staircases?</h3>
-                    <p class="text-sm text-slate-300">Visit our Rahara Bazar yard to inspect full natural stone lots in person, or request today's per sq. ft. rates on WhatsApp.</p>
-                </div>
-                <a href="https://wa.me/918902529548?text=Hello%20Bhagat%20Enterprise%2C%20I%20would%20like%20to%20know%20current%20per%20sq.%20ft.%20rates%20for%20Marble%20/%20Granite." target="_blank" rel="noopener noreferrer"
-                   class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brass-500 hover:bg-brass-600 text-slatestone-950 font-bold text-sm transition-colors">
-                    <span>Ask Today's Stone Rates</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTERACTIVE TILE & FLOORING AREA CALCULATOR -->
-    <section id="calculator" class="py-16 lg:py-24 bg-alabaster-100 border-y border-alabaster-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-brass-700">Customer & Contractor Utility</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatestone-900 mt-1.5">
-                    Tile & Box Area Calculator
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2">
-                    Enter your room or wall dimensions in feet to calculate exact square footage, tile count, and total boxes required—then send your requirement straight to our office WhatsApp.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <!-- Calculator Inputs Panel -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-alabaster-200 shadow-architectural space-y-6">
-                    <div class="flex items-center justify-between border-b border-alabaster-200 pb-4">
-                        <h3 class="font-display font-bold text-lg text-slatestone-900">1. Room / Surface Dimensions (in Feet)</h3>
-                        <span class="text-xs font-medium text-slate-500 bg-alabaster-100 px-2.5 py-1 rounded-md">Standard Ft. Measurement</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="calc-length" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Length (Feet)</label>
-                            <div class="relative">
-                                <input type="number" id="calc-length" value="14" min="1" step="0.5"
-                                       class="w-full px-4 py-3.5 rounded-xl bg-alabaster-50 border border-alabaster-300 font-display font-bold text-lg text-slatestone-900 focus:outline-none focus:border-brass-500">
-                                <span class="absolute right-4 top-4 text-xs font-semibold text-slate-400">ft</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="calc-width" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Width / Height (Feet)</label>
-                            <div class="relative">
-                                <input type="number" id="calc-width" value="12" min="1" step="0.5"
-                                       class="w-full px-4 py-3.5 rounded-xl bg-alabaster-50 border border-alabaster-300 font-display font-bold text-lg text-slatestone-900 focus:outline-none focus:border-brass-500">
-                                <span class="absolute right-4 top-4 text-xs font-semibold text-slate-400">ft</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="border-t border-alabaster-200 pt-5">
-                        <h3 class="font-display font-bold text-lg text-slatestone-900 mb-4">2. Tile Size & Packaging Specs</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="calc-tile-size" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Standard Tile Size</label>
-                                <select id="calc-tile-size" class="w-full px-4 py-3.5 rounded-xl bg-alabaster-50 border border-alabaster-300 font-semibold text-sm text-slatestone-900 focus:outline-none focus:border-brass-500">
-                                    <option value="4" data-pcs="4" data-label="2 x 2 ft (600x600 mm)">2 × 2 ft (4 sq.ft / tile)</option>
-                                    <option value="8" data-pcs="2" data-label="4 x 2 ft (1200x600 mm)" selected>4 × 2 ft (8 sq.ft / tile)</option>
-                                    <option value="14.22" data-pcs="2" data-label="64 x 32 in (Large Format Slab)">64 × 32 in (14.22 sq.ft / slab)</option>
-                                    <option value="1.5" data-pcs="6" data-label="1.5 x 1 ft (Wall Tile)">1.5 × 1 ft (1.5 sq.ft / tile)</option>
-                                    <option value="2" data-pcs="5" data-label="2 x 1 ft (Bathroom/Kitchen Wall)">2 × 1 ft (2 sq.ft / tile)</option>
-                                    <option value="1" data-pcs="9" data-label="1 x 1 ft (Parking / Anti-Skid)">1 × 1 ft (1 sq.ft / tile)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="calc-pcs-box" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Pieces Per Box (Editable)</label>
-                                <input type="number" id="calc-pcs-box" value="2" min="1" max="25"
-                                       class="w-full px-4 py-3.5 rounded-xl bg-alabaster-50 border border-alabaster-300 font-display font-bold text-base text-slatestone-900 focus:outline-none focus:border-brass-500">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Wastage Buffer Toggle -->
-                    <div class="flex items-center justify-between p-4 rounded-2xl bg-alabaster-50 border border-alabaster-200">
-                        <div>
-                            <p class="font-semibold text-sm text-slatestone-900">Include 10% Cutting & Wastage Buffer</p>
-                            <p class="text-xs text-slate-500">Recommended by masons for diagonal cuts, skirting & breakage safety</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="calc-wastage" checked class="sr-only peer">
-                            <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brass-600"></div>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Live Output Summary Card -->
-                <div class="lg:col-span-5 bg-slatestone-900 text-white rounded-3xl p-6 sm:p-8 shadow-architectural relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-40 h-40 bg-brass-500/15 rounded-full blur-2xl pointer-events-none"></div>
-                    
-                    <span class="text-xs font-bold uppercase tracking-widest text-brass-500">Instant Material Estimate</span>
-                    <h3 class="font-display font-bold text-2xl text-white mt-1">Estimated Requirement</h3>
-
-                    <div class="mt-6 space-y-4">
-                        <div class="p-4 rounded-2xl bg-slatestone-800 border border-slate-700/80 flex items-center justify-between">
-                            <div>
-                                <p class="text-xs text-slate-400 uppercase tracking-wider">Total Coverage Area</p>
-                                <p id="res-base-area" class="text-xs text-slate-400 mt-0.5">Net: 168 sq.ft + 10% buffer</p>
-                            </div>
-                            <div class="text-right">
-                                <span id="res-total-sqft" class="font-display font-extrabold text-2xl sm:text-3xl text-white">184.8</span>
-                                <span class="text-xs font-semibold text-brass-500 ml-1">sq.ft</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="p-4 rounded-2xl bg-slatestone-800 border border-slate-700/80">
-                                <p class="text-xs text-slate-400 uppercase tracking-wider">Est. Tiles Needed</p>
-                                <p class="mt-1">
-                                    <span id="res-tiles-count" class="font-display font-extrabold text-2xl text-white">24</span>
-                                    <span class="text-xs text-slate-300 ml-1">pcs</span>
-                                </p>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-brass-600/20 border border-brass-500/50">
-                                <p class="text-xs text-brass-400 uppercase tracking-wider font-semibold">Boxes Required</p>
-                                <p class="mt-1">
-                                    <span id="res-boxes-count" class="font-display font-extrabold text-3xl text-brass-500">12</span>
-                                    <span class="text-xs text-alabaster-200 ml-1">boxes</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-slate-400 mt-5 leading-relaxed">
-                        * Box coverage varies slightly by brand and thickness. Share this estimate with Bhagat Enterprise for exact box-rate, wholesale, or Full Contract installation quotes.
-                    </p>
-
-                    <div class="mt-6 space-y-3">
-                        <a id="calc-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
-                           class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                            <span>Send Requirement via WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHY CHOOSE BHAGAT ENTERPRISE & EXPANDED DELIVERY COVERAGE -->
-    <section id="why-us" class="py-16 lg:py-24 bg-alabaster-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brass-700">Established 2008 • Over Nearly Two Decades of Excellence</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatestone-900 leading-tight">
-                        Why Homeowners, Masons & Builders Trust Bhagat Enterprise
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Operating from Rahara Bazar, Haripukur More since <strong class="text-slatestone-900">2008</strong>, we have spent nearly two decades building lasting relationships through honest pricing, reliable stock, and end-to-end execution.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="p-4 rounded-2xl bg-white border border-alabaster-200 flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 font-display font-bold">01</div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-slatestone-900">Nearly Two Decades of Proven Reliability (Since 2008)</h3>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1">Thousands of satisfied homeowners, residential apartments, and commercial projects served with transparent per-box and per-sq.ft. billing.</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-white border border-alabaster-200 flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 font-display font-bold">02</div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-slatestone-900">Smart Branded & Value-Driven Product Mix</h3>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1">Leading brands like Johnson, Parryware & Lifon paired with high-grade reliable local tiles and ARBO (Govt. registered) heavy sanitaryware for every budget.</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-white border border-alabaster-200 flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brass-100 text-brass-700 flex items-center justify-center shrink-0 font-display font-bold">03</div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-slatestone-900">Supply + Full Contract Installation</h3>
-                                <p class="text-xs sm:text-sm text-slate-600 mt-1">Choose material-only delivery or let our skilled masons and fitters handle your entire tile, marble, granite, wallpaper, and floor mat installation.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Expanded Delivery & Service Coverage Card -->
-                <div class="lg:col-span-6">
-                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-alabaster-200 shadow-architectural">
-                        <div class="flex items-center gap-3 mb-5">
-                            <div class="w-11 h-11 rounded-xl bg-slatestone-900 text-brass-500 flex items-center justify-center">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            </div>
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-brass-700">Flexible Logistics & Site Dispatch</span>
-                                <h3 class="font-display font-bold text-xl text-slatestone-900">North 24 Parganas & Outstation Delivery</h3>
-                            </div>
-                        </div>
-
-                        <p class="text-sm text-slate-600 mb-5">
-                            We provide fast local transport across <strong class="text-slatestone-900">North 24 Parganas</strong> as well as scheduled vehicle dispatch to <strong class="text-slatestone-900">extended & outstation locations</strong> based on order volume:
-                        </p>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Rahara & Khardaha
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Barrackpore
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Titagarh & Sodepur
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Panihati & Agarpara
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Madhyamgram
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Barasat & Dum Dum
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Belgharia & Dunlop
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-alabaster-100 border border-alabaster-200 text-xs sm:text-sm font-semibold text-slatestone-900 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-brass-600"></span>Kolkata & Howrah
-                            </div>
-                            <div class="px-3.5 py-2.5 rounded-xl bg-brass-100 border border-brass-500/40 text-xs sm:text-sm font-bold text-brass-700 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-terracotta-600"></span>Outstation & Beyond
-                            </div>
-                        </div>
-
-                        <div class="mt-6 p-4 rounded-2xl bg-slatestone-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <p class="text-xs font-bold uppercase text-brass-500">Extended Location Dispatch</p>
-                                <p class="text-xs text-slate-300 mt-0.5">Building outside North 24 Parganas? Contact our office to confirm transport availability to your site.</p>
-                            </div>
-                            <a href="#contact" class="text-xs font-bold text-brass-400 underline hover:text-white shrink-0">Check Delivery →</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT, LOCATION & QUICK INQUIRY SECTION -->
-    <section id="contact" class="py-16 lg:py-24 bg-white border-t border-alabaster-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-brass-700">Visit Showroom or Request Quote</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatestone-900 mt-1.5">
-                    Contact Bhagat Enterprise
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2">
-                    Drop by our showroom at Rahara Bazar, Haripukur More, or send your material or Full Contract inquiry below.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Showroom Details & Google Map (No Copy Button as requested) -->
-                <div class="lg:col-span-6 flex flex-col justify-between bg-alabaster-50 rounded-3xl p-6 sm:p-8 border border-alabaster-200 space-y-6">
-                    <div class="space-y-5">
-                        <div class="flex items-start justify-between gap-4">
-                            <div>
-                                <h3 class="font-display font-extrabold text-xl text-slatestone-900">Bhagat Enterprise</h3>
-                                <p class="text-xs font-semibold text-brass-700 mt-1">Established 2008 • Nearly Two Decades of Trusted Service</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">Open All Week</span>
-                        </div>
-
-                        <div class="space-y-3.5 text-sm">
-                            <div class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-brass-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <div>
-                                    <p class="font-semibold text-slatestone-900">Showroom & Yard Address:</p>
-                                    <p class="text-slate-600">Rahara Bazar, Haripukur More, Bandipur Saibone Road Area, Khardaha, North 24 Parganas, Kolkata - 700118, West Bengal</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-brass-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                                <div>
-                                    <p class="font-semibold text-slatestone-900">Phone & WhatsApp:</p>
-                                    <div class="mt-0.5">
-                                        <a href="tel:+918902529548" class="text-brass-700 font-bold text-base hover:underline">+91 8902529548 (Office)</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Primary Embedded Google Map -->
-                    <div class="rounded-2xl overflow-hidden border border-alabaster-300 h-64 sm:h-72 bg-alabaster-200 relative">
-                        <iframe 
-                            title="Bhagat Enterprise Location - Rahara Bazar, Haripukur More, Khardaha, Kolkata 700118"
-                            src="https://maps.google.com/maps?q=Bhagat%20Enterprise%20Rahara%20Bazar%20Khardaha%20Kolkata%20700118&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                            class="w-full h-full border-0"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
-
-                <!-- Interactive Quote / Inquiry Form -->
-                <div class="lg:col-span-6 bg-alabaster-50 rounded-3xl p-6 sm:p-8 border border-alabaster-200">
-                    <h3 class="font-display font-bold text-xl text-slatestone-900">Quick Quote & Full Contract Inquiry</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-6">Send your requirement directly to our office WhatsApp for a prompt material or turnkey installation estimate.</p>
-
-                    <form id="inquiry-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inq-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Name *</label>
-                                <input type="text" id="inq-name" required placeholder="e.g., Rahul Chatterjee"
-                                       class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                            </div>
-                            <div>
-                                <label for="inq-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone / WhatsApp *</label>
-                                <input type="tel" id="inq-phone" required placeholder="e.g., 98300 XXXXX"
-                                       class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inq-role" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Requirement Type</label>
-                                <select id="inq-role" class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                                    <option value="Material Supply Only (Retail)">Material Supply Only (Retail)</option>
-                                    <option value="Full Contract (Material + Installation)">Full Contract (Material + Installation)</option>
-                                    <option value="Contractor / Mason Order">Contractor / Mason Order</option>
-                                    <option value="Wholesale / Bulk Project">Wholesale / Bulk Project</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="inq-category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Product Category</label>
-                                <select id="inq-category" class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                                    <option value="Wall & Floor Tiles">Wall & Floor Tiles</option>
-                                    <option value="Marble, Granite & Natural Stones">Marble, Granite & Natural Stones</option>
-                                    <option value="Heavy Sanitaryware">Heavy Sanitaryware</option>
-                                    <option value="Wallpaper & Floor Mat">Wallpaper & Floor Mat</option>
-                                    <option value="Adhesive, Epoxy & Others">Adhesive, Epoxy & Others</option>
-                                    <option value="Complete Home Package">Complete Home Package</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="inq-area" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Approx. Area / Quantity</label>
-                                <input type="text" id="inq-area" placeholder="e.g., 650 sq.ft or 25 boxes"
-                                       class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                            </div>
-                            <div>
-                                <label for="inq-location" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Site / Delivery Location</label>
-                                <input type="text" id="inq-location" placeholder="e.g., Khardaha / Sodepur / Outstation"
-                                       class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="inq-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Details (Brands, Stone Names, or Mason Requirement)</label>
-                            <textarea id="inq-message" rows="3" placeholder="e.g., Need Johnson 4x2 ft floor tiles, Markino Black granite for kitchen, and tile/granite masons..."
-                                      class="w-full px-4 py-3 rounded-xl bg-white border border-alabaster-300 text-sm focus:outline-none focus:border-brass-500"></textarea>
-                        </div>
-
-                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                                <span>Send Inquiry on WhatsApp</span>
-                            </button>
-                            <button type="button" id="save-quote-modal-btn" class="px-5 py-3.5 rounded-xl bg-slatestone-900 hover:bg-brass-600 text-white font-semibold text-sm transition-colors cursor-pointer">
-                                Preview Summary
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER (Includes Showroom Contact, Second Google Map, Subtle Disclaimer & Copyright) -->
-    <footer class="bg-slatestone-950 text-slate-400 pt-14 pb-8 border-t border-slatestone-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slatestone-800">
-                <!-- Col 1: Brand & Heritage -->
-                <div class="lg:col-span-3 space-y-3">
-                    <div class="font-display font-extrabold text-xl text-white">
-                        BHAGAT <span class="text-brass-500">ENTERPRISE</span>
-                    </div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-brass-500">Established 2008 • Serving Nearly Two Decades</p>
-                    <p class="text-xs leading-relaxed text-slate-400">
-                        Retail, wholesale, and turnkey Full Contract provider of Wall & Floor Tiles, Marble, Granite, Heavy Sanitaryware, Wallpapers, Floor Mats, Adhesives, Epoxy & Others.
-                    </p>
-                </div>
-
-                <!-- Col 2: Product Range (Ends with & Others / etc.) -->
-                <div class="lg:col-span-3">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Product Range</h4>
-                    <ul class="space-y-2 text-xs">
-                        <li><a href="#collections" class="hover:text-brass-500 transition-colors">Wall & Floor Tiles (Johnson & 1st Grade Local)</a></li>
-                        <li><a href="#granite-stone" class="hover:text-brass-500 transition-colors">Marble, Granite & Natural Stones</a></li>
-                        <li><a href="#collections" class="hover:text-brass-500 transition-colors">Heavy Sanitaryware (Parryware, Lifon & ARBO)</a></li>
-                        <li><a href="#collections" class="hover:text-brass-500 transition-colors">Wallpapers & Floor Mats</a></li>
-                        <li><a href="#collections" class="hover:text-brass-500 transition-colors">Tile Adhesives, Epoxy, Putty & Others / etc.</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3: Showroom Contact -->
-                <div class="lg:col-span-3">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Showroom Contact</h4>
-                    <p class="text-xs leading-relaxed mb-3">
-                        Rahara Bazar, Haripukur More, Bandipur Saibone Road Area, Khardaha, North 24 Parganas, Kolkata - 700118, West Bengal
-                    </p>
-                    <p class="text-xs text-slate-300 mb-3">Full Contract Installation & Wide Delivery Available</p>
-                    <a href="tel:+918902529548" class="inline-flex items-center gap-2 text-sm font-bold text-brass-500 hover:underline">
-                        +91 8902529548 (Office)
-                    </a>
-                </div>
-
-                <!-- Col 4: Embedded Google Map in Footer -->
-                <div class="lg:col-span-3">
-                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Showroom Location Map</h4>
-                    <div class="rounded-xl overflow-hidden border border-slatestone-800 h-36 bg-slatestone-900">
-                        <iframe 
-                            title="Bhagat Enterprise Footer Map - Rahara Bazar, Khardaha"
-                            src="https://maps.google.com/maps?q=Bhagat%20Enterprise%20Rahara%20Bazar%20Khardaha%20Kolkata%20700118&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                            class="w-full h-full border-0"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Copyright & Ultra-Subtle Micro Disclaimer -->
-            <div class="pt-6 space-y-2 text-center sm:text-left">
-                <p class="text-[10px] leading-snug text-slate-600/75">
-                    Disclaimer: Brand names, logos, and product images shown are the property of their respective owners/manufacturers and are used for representation and reference purposes only.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-                    <p>© <span id="current-year"></span> Bhagat Enterprise. All rights reserved.</p>
-                    <p>Trusted Since 2008 • Rahara Bazar, Khardaha, Kolkata - 700118</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- PRODUCT / STONE INQUIRY MODAL -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slatestone-950/75 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-alabaster-200 animate-fade-up relative">
-            <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-xl bg-alabaster-100 hover:bg-alabaster-200 text-slatestone-900 transition-colors cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-
-            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-brass-100 text-brass-700 text-xs font-bold uppercase tracking-wider mb-3">Category</span>
-            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-slatestone-900">Product Title</h3>
-            <p id="modal-subtitle" class="text-xs font-semibold text-slate-500 mt-1">Sizes & Brands</p>
-            
-            <p id="modal-desc" class="text-sm text-slate-600 mt-4 leading-relaxed">
-                Product description goes here.
-            </p>
-
-            <div class="mt-5 p-4 rounded-2xl bg-alabaster-50 border border-alabaster-200 space-y-2 text-xs">
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Supply Options:</span>
-                    <span class="font-semibold text-slatestone-900">Retail, Wholesale & Full Contract</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Showroom Availability:</span>
-                    <span class="font-semibold text-emerald-700">Ready Stock & Fast Order Fulfillment</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Location:</span>
-                    <span class="font-semibold text-slatestone-900">Rahara Bazar, Khardaha (Est. 2008)</span>
-                </div>
-            </div>
-
-            <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition-colors">
-                    <span>Enquire on WhatsApp</span>
-                </a>
-                <a href="tel:+918902529548" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-slatestone-900 hover:bg-brass-600 text-white font-semibold text-sm transition-colors">
-                    +91 8902529548 (Office)
-                </a>
-            </div>
-        </div>
+    <div class="scanner-bar">
+      <button type="button" id="openScannerBtn" class="scan-trigger-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+          <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+          <line x1="7" y1="12" x2="17" y2="12" />
+        </svg>
+        Scan BE Code
+      </button>
     </div>
 
-    <!-- CUSTOM TOAST NOTIFICATION -->
-    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slatestone-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-brass-500 shrink-0"></span>
-        <p id="toast-message" class="text-xs sm:text-sm font-medium">Action completed.</p>
+    <div class="search-section">
+      <label for="beCodeInput" class="main-label">BE CODE</label>
+      <div class="input-wrapper">
+        <input type="text" id="beCodeInput" class="be-input" placeholder="Enter Your BE Code" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+        <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear">✕</button>
+        <div id="suggestionsList" class="suggestions-list"></div>
+      </div>
+      <div id="statusHint" class="status-hint"></div>
     </div>
 
-    <!-- APPLICATION SCRIPT -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Set Current Year
-            document.getElementById('current-year').textContent = new Date().getFullYear();
+    <div class="output-grid">
+      <div class="grid-column">
+        <div class="field-group"><div class="field-label">Supplier</div><div id="outSupplier" class="output-box empty-val">—</div></div>
+        <div class="field-group"><div class="field-label">Supplier Code / Name</div><div id="outSupplierCode" class="output-box empty-val">—</div></div>
+        <div class="field-group"><div class="field-label">Supplier pdf Page</div><div id="outSupplierPdf" class="output-box empty-val">—</div></div>
+      </div>
+      <div class="grid-column">
+        <div class="field-group"><div class="field-label">Size</div><div id="outSize" class="output-box empty-val">—</div></div>
+        <div class="field-group"><div class="field-label">Finish</div><div id="outFinish" class="output-box empty-val">—</div></div>
+        <div class="field-group"><div class="field-label">Catalogue page</div><div id="outCataloguePage" class="output-box empty-val">—</div></div>
+      </div>
+    </div>
 
-            // Toast Helper
-            const toastBox = document.getElementById('toast-box');
-            const toastMessage = document.getElementById('toast-message');
-            let toastTimer;
-            function showToast(msg) {
-                toastMessage.textContent = msg;
-                toastBox.classList.remove('hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastBox.classList.add('hidden');
-                }, 3500);
-            }
+    <div class="draft-section">
+      <div class="draft-label">Copy Draft</div>
+      <div id="outCopyDraft" class="draft-box empty-val">Waiting for BE Code...</div>
+      <button type="button" id="copyBtn" class="copy-btn">Copy</button>
+    </div>
+  </div>
 
-            // Mobile Menu Toggle
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
+  <!-- ================= Scanner modal ================= -->
+  <div id="scannerModal" class="scanner-modal">
+    <div class="scanner-card">
+      <div class="scanner-header">
+        <span class="scanner-title">Scan BE Code from Catalogue</span>
+        <button type="button" id="closeScannerBtn" class="close-modal-btn">Close ✕</button>
+      </div>
 
-            mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden');
-                iconOpen.classList.toggle('hidden', !isHidden);
-                iconClose.classList.toggle('hidden', isHidden);
-            });
+      <div id="liveStage" style="width:100%;">
+        <div class="video-viewport" id="videoViewport">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="scan-guide-overlay">
+            <div class="scan-target-box" id="scanBox"><div class="scan-line"></div></div>
+            <div class="scan-guide-text">BE-XXXX-XX কোডটা নীল বক্সের ভেতরে ধরুন</div>
+          </div>
+        </div>
+      </div>
 
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    iconOpen.classList.remove('hidden');
-                    iconClose.classList.add('hidden');
-                });
-            });
+      <div id="photoStage">
+        <canvas id="photoCanvas"></canvas>
+        <div class="photo-hint">কোডের উপর আঙুল টেনে বক্স আঁকুন, তারপর "বক্সের লেখা পড়ুন" চাপুন</div>
+        <div class="scanner-actions">
+          <button type="button" id="readSelBtn" class="capture-btn">বক্সের লেখা পড়ুন</button>
+          <button type="button" id="readFullBtn" class="upload-photo-btn">পুরো ছবি</button>
+          <button type="button" id="backLiveBtn" class="upload-photo-btn">🎥 লাইভ</button>
+        </div>
+      </div>
 
-            // PRODUCT COLLECTIONS DATA (Aligned with exact 6 filter categories & brand strategy)
-            const collectionsData = [
-                {
-                    id: 'johnson-first-grade-gvt',
-                    category: 'wall-floor-tiles',
-                    badge: 'Wall & Floor Tiles',
-                    title: 'Johnson & First-Grade GVT / PGVT Slabs',
-                    sizes: '4×2 ft • 64×32 in • 2×2 ft & E-Slabs',
-                    brands: 'Johnson (Primary Brand), High-Quality First-Grade Reliable Local Collections, Kajaria, Somany, AGL, Nitco, RAK Ceramics & Others',
-                    desc: 'High-gloss PGVT, carving matt, and Italian marble-finish vitrified slabs. Our Johnson and first-grade local selections deliver superior flatness, glaze durability, and great value.',
-                    accentColor: '#B8863B',
-                    patternType: 'marble'
-                },
-                {
-                    id: 'bathroom-kitchen-parking-tiles',
-                    category: 'wall-floor-tiles',
-                    badge: 'Wall & Floor Tiles',
-                    title: 'Bathroom, Kitchen & Heavy Parking Tiles',
-                    sizes: '2×1 ft • 1.5×1 ft • 1×1 ft • 16×16 in',
-                    brands: 'Johnson & High-Quality First-Grade Reliable Local Collections',
-                    desc: 'Stain-proof glossy kitchen elevation tiles, matching bathroom wall-floor concepts, and high-thickness anti-skid terrace & parking tiles. Skilled tile masons also available.',
-                    accentColor: '#C0563B',
-                    patternType: 'grid'
-                },
-                {
-                    id: 'marble-granite-natural-stones',
-                    category: 'marble-granite',
-                    badge: 'Marble, Granite & Natural Stones',
-                    title: 'Markino, Galaxy Granite & Indian Marbles',
-                    sizes: 'Custom Slab Thicknesses • Kitchen Tops • Steps',
-                    brands: 'Markino Black, Markino Silver, Black Galaxy, South Black, Jaisalmer Gold, Alaska Pink, Rose Gold, Q. Brown, Cheema, Indian Marbles & Others',
-                    desc: 'Mirror-polished natural granite slabs for modular kitchens, staircases, and door frames alongside classic Indian marbles. Full cutting and fitting services available.',
-                    accentColor: '#1E2229',
-                    patternType: 'terrazzo'
-                },
-                {
-                    id: 'heavy-sanitaryware-fixtures',
-                    category: 'heavy-sanitaryware',
-                    badge: 'Heavy Sanitaryware',
-                    title: 'Heavy Sanitaryware & Ceramic Fixtures',
-                    sizes: 'Commodes • Wash Basins • Urinals • Cisterns & Heavy Ceramic Sanitaryware',
-                    brands: 'Parryware, Lifon (Branded) & ARBO (Govt. Registered Value Brand)',
-                    desc: 'Heavy-duty ceramic water closets (one-piece, wall-hung & EWC), pedestal and table-top wash basins, urinals, and cisterns. Choose Parryware & Lifon for flagship branding, or ARBO for budget-friendly, government-registered reliability.',
-                    accentColor: '#0F766E',
-                    patternType: 'arch'
-                },
-                {
-                    id: 'wallpapers-floor-mats',
-                    category: 'wallpaper-floormat',
-                    badge: 'Wallpaper & Floor Mat',
-                    title: 'Designer Wallpapers & Heavy-Duty Floor Mats',
-                    sizes: '3D Textured Rolls • Vinyl Wallpapers • Custom Mats',
-                    brands: 'Selected Quality Collections & Others',
-                    desc: 'Washable 3D, floral, and textured architectural wallpapers along with durable PVC, coir, and entrance floor mats—with professional wallpaper & mat installers available on call.',
-                    accentColor: '#7D561E',
-                    patternType: 'grid'
-                },
-                {
-                    id: 'adhesive-epoxy-others',
-                    category: 'adhesive-epoxy',
-                    badge: 'Adhesive, Epoxy & Others',
-                    title: 'Tile Adhesives, Epoxy Grouts & Allied Essentials',
-                    sizes: '20kg Polymer Bags • Stain-Free Epoxy • Spacers & Others',
-                    brands: 'Leading Construction Chemical Brands & Reliable Local Range',
-                    desc: 'High-bond polymer-modified tile-on-tile and stone adhesives, waterproof epoxy grouts, tile spacers, wall putty, and essential installation accessories.',
-                    accentColor: '#334155',
-                    patternType: 'terrazzo'
-                }
-            ];
+      <div id="scanStatus" class="scan-status" style="margin-top:12px;">Point camera at BE Code</div>
+      <div id="scanRaw" class="scan-raw"></div>
+      <div id="candList" class="cand-list"></div>
 
-            // Generate Architectural SVG Header Illustration
-            function getCollectionSVG(type, accent) {
-                if (type === 'marble') {
-                    return `<svg class="w-full h-28 bg-alabaster-100 border-b border-alabaster-200" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                        <path d="M-10 25 Q 110 75, 220 15 T 420 65" stroke="${accent}" stroke-width="2" stroke-opacity="0.45"/>
-                        <path d="M20 105 Q 150 55, 280 95 T 410 30" stroke="#64748B" stroke-width="1.2" stroke-opacity="0.3"/>
-                        <rect x="24" y="18" width="90" height="84" rx="4" stroke="#1E2229" stroke-opacity="0.15" stroke-width="1.5"/>
-                        <rect x="124" y="18" width="90" height="84" rx="4" stroke="#1E2229" stroke-opacity="0.15" stroke-width="1.5"/>
-                    </svg>`;
-                } else if (type === 'terrazzo') {
-                    return `<svg class="w-full h-28 bg-slate-200/70 border-b border-alabaster-200" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                        <polygon points="45,25 58,32 50,45" fill="${accent}" fill-opacity="0.5"/>
-                        <polygon points="150,70 168,65 162,85" fill="#1E2229" fill-opacity="0.35"/>
-                        <polygon points="270,30 285,42 268,50" fill="#B8863B" fill-opacity="0.6"/>
-                        <polygon points="340,75 355,82 342,95" fill="#1E2229" fill-opacity="0.35"/>
-                        <line x1="200" y1="0" x2="200" y2="120" stroke="#1E2229" stroke-opacity="0.12" stroke-width="1.5"/>
-                        <line x1="0" y1="60" x2="400" y2="60" stroke="#1E2229" stroke-opacity="0.12" stroke-width="1.5"/>
-                    </svg>`;
-                } else if (type === 'arch') {
-                    return `<svg class="w-full h-28 bg-alabaster-100 border-b border-alabaster-200" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                        <path d="M60 120 V 55 A 45 45 0 0 1 150 55 V 120" stroke="${accent}" stroke-width="2" stroke-opacity="0.45"/>
-                        <circle cx="280" cy="60" r="34" stroke="#1E2229" stroke-opacity="0.18" stroke-width="2"/>
-                        <circle cx="280" cy="60" r="18" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.5"/>
-                    </svg>`;
-                }
-                return `<svg class="w-full h-28 bg-alabaster-100 border-b border-alabaster-200" viewBox="0 0 400 120" fill="none" preserveAspectRatio="none">
-                    <path d="M0 40 H400 M0 80 H400 M80 0 V120 M160 0 V120 M240 0 V120 M320 0 V120" stroke="#1E2229" stroke-opacity="0.1" stroke-width="1.5"/>
-                    <rect x="160" y="40" width="80" height="40" fill="${accent}" fill-opacity="0.18"/>
-                </svg>`;
-            }
+      <div class="scanner-actions" id="liveActions">
+        <button type="button" id="captureScanBtn" class="capture-btn">Capture &amp; Read Code</button>
+        <button type="button" id="torchBtn" class="upload-photo-btn" hidden>🔦</button>
+      </div>
+      <div class="scanner-actions" style="margin-top:10px;">
+        <label for="imageFileInput" class="upload-photo-btn">📷 Photo</label>
+        <label for="galleryFileInput" class="upload-photo-btn">🖼 Gallery</label>
+      </div>
+      <input type="file" id="imageFileInput" accept="image/*" capture="environment" style="display:none;" />
+      <input type="file" id="galleryFileInput" accept="image/*" style="display:none;" />
+    </div>
+  </div>
 
-            // Render Collections Grid
-            const collectionsGrid = document.getElementById('collections-grid');
-            const collectionsEmpty = document.getElementById('collections-empty');
-            const searchInput = document.getElementById('collection-search');
-            let activeCategory = 'all';
+  <script>
+  (function () {
+    'use strict';
 
-            function renderCollections() {
-                const query = searchInput.value.trim().toLowerCase();
-                const filtered = collectionsData.filter(item => {
-                    const matchesCat = activeCategory === 'all' || item.category === activeCategory;
-                    const matchesSearch = !query || 
-                        item.title.toLowerCase().includes(query) ||
-                        item.sizes.toLowerCase().includes(query) ||
-                        item.brands.toLowerCase().includes(query) ||
-                        item.desc.toLowerCase().includes(query);
-                    return matchesCat && matchesSearch;
-                });
+    var $ = function (id) { return document.getElementById(id); };
+    var normalizeKey = function (s) { return String(s).toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+    var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-                collectionsGrid.innerHTML = '';
-                if (filtered.length === 0) {
-                    collectionsEmpty.classList.remove('hidden');
-                    return;
-                }
-                collectionsEmpty.classList.add('hidden');
+    /* ===================== tiny helpers ===================== */
+    function b64d(str) {
+      var s = atob(str); var b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+      return b;
+    }
 
-                filtered.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'bg-white rounded-3xl overflow-hidden border border-alabaster-200 shadow-sm hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between group';
-                    card.innerHTML = `
-                        <div>
-                            <div class="relative overflow-hidden">
-                                ${getCollectionSVG(item.patternType, item.accentColor)}
-                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-alabaster-200 text-[11px] font-bold uppercase tracking-wider text-slatestone-900 shadow-sm">
-                                    ${item.badge}
-                                </span>
-                            </div>
-                            <div class="p-6">
-                                <div class="text-xs font-bold text-brass-700 mb-1">${item.sizes}</div>
-                                <h3 class="font-display font-bold text-xl text-slatestone-900 group-hover:text-brass-600 transition-colors">${item.title}</h3>
-                                <p class="text-xs font-medium text-slate-500 mt-1.5 pb-3 border-b border-alabaster-200">
-                                    <span class="text-slatestone-800 font-semibold">Range:</span> ${item.brands}
-                                </p>
-                                <p class="text-sm text-slate-600 mt-3 leading-relaxed">${item.desc}</p>
-                            </div>
-                        </div>
-                        <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                            <button type="button" data-id="${item.id}" class="open-item-modal flex-1 py-2.5 px-4 rounded-xl bg-alabaster-100 hover:bg-slatestone-900 text-slatestone-900 hover:text-white font-semibold text-xs transition-colors cursor-pointer">
-                                View Details & Quote
-                            </button>
-                            <a href="https://wa.me/918902529548?text=${encodeURIComponent('Hello Bhagat Enterprise, I would like to enquire about ' + item.title + ' (' + item.sizes + ').')}" target="_blank" rel="noopener noreferrer"
-                               class="py-2.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 font-semibold text-xs transition-colors">
-                                WhatsApp
-                            </a>
-                        </div>
-                    `;
-                    collectionsGrid.appendChild(card);
-                });
+    var IDB_NAME = 'becf', IDB_STORE = 'kv';
+    function idbOpen() {
+      return new Promise(function (res, rej) {
+        if (!window.indexedDB) return rej(new Error('no idb'));
+        var r = indexedDB.open(IDB_NAME, 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore(IDB_STORE); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      });
+    }
+    async function kvGet(k) {
+      var db = await idbOpen();
+      return new Promise(function (res, rej) {
+        var q = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(k);
+        q.onsuccess = function () { res(q.result); };
+        q.onerror = function () { rej(q.error); };
+      });
+    }
+    async function kvSet(k, v) {
+      var db = await idbOpen();
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(v, k);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    }
+    async function kvDel(k) {
+      var db = await idbOpen();
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(k);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    }
 
-                document.querySelectorAll('.open-item-modal').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const found = collectionsData.find(x => x.id === btn.dataset.id);
-                        if (found) openProductModal(found.badge, found.title, found.sizes + ' • ' + found.brands, found.desc);
-                    });
-                });
-            }
+    /* ===================== crypto ===================== */
+    async function deriveKey(password, pkg) {
+      var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(password).normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64d(pkg.salt), iterations: pkg.iter, hash: 'SHA-256' },
+        km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }
+    async function decryptWithKey(key, pkg) {
+      var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(pkg.iv) }, key, b64d(pkg.ct));
+      return JSON.parse(new TextDecoder().decode(pt));
+    }
 
-            // Tab Click Events
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    document.querySelectorAll('.category-tab').forEach(t => {
-                        t.classList.remove('tab-active');
-                        t.classList.add('bg-white', 'text-slate-700');
-                    });
-                    tab.classList.add('tab-active');
-                    tab.classList.remove('bg-white', 'text-slate-700');
-                    activeCategory = tab.dataset.category;
-                    renderCollections();
-                });
-            });
+    /* ===================== fuzzy matcher (pure, testable) ===================== */
+    var CONF = {};
+    ['0O', '0Q', '0D', 'OQ', 'OD', '1I', '1L', 'IL', '5S', '8B', '2Z', '6G', 'UV', 'EF'].forEach(function (p) {
+      CONF[p] = 1; CONF[p[1] + p[0]] = 1;
+    });
+    function subCost(a, b) { return a === b ? 0 : (CONF[a + b] ? 0.3 : 1); }
+    function insCost(c) { return 'ILJT1'.indexOf(c) >= 0 ? 0.5 : 1; }
 
-            searchInput.addEventListener('input', renderCollections);
-            document.getElementById('reset-filters-btn').addEventListener('click', () => {
-                searchInput.value = '';
-                activeCategory = 'all';
-                document.querySelectorAll('.category-tab').forEach((t, idx) => {
-                    t.classList.toggle('tab-active', idx === 0);
-                    t.classList.toggle('bg-white', idx !== 0);
-                    t.classList.toggle('text-slate-700', idx !== 0);
-                });
-                renderCollections();
-            });
+    // K must be fully matched; S may have free leading/trailing characters.
+    function alignCost(K, S, bound) {
+      var m = K.length, n = S.length, i, j;
+      var prev = new Float32Array(n + 1), cur = new Float32Array(n + 1);
+      for (i = 1; i <= m; i++) {
+        cur[0] = prev[0] + 1;
+        var kc = K.charAt(i - 1), rowMin = cur[0];
+        for (j = 1; j <= n; j++) {
+          var sc = S.charAt(j - 1);
+          var a = prev[j - 1] + subCost(kc, sc);
+          var d = prev[j] + 1;
+          var ins = cur[j - 1] + insCost(sc);
+          var v = a < d ? a : d; if (ins < v) v = ins;
+          cur[j] = v; if (v < rowMin) rowMin = v;
+        }
+        if (rowMin > bound) return Infinity;
+        var t = prev; prev = cur; cur = t;
+      }
+      var best = Infinity;
+      for (j = 0; j <= n; j++) if (prev[j] < best) best = prev[j];
+      return best;
+    }
 
-            renderCollections();
+    function buildDB(arr) {
+      var db = arr.map(function (item) { return { item: item, key: normalizeKey(item.c), ext: [] }; });
+      // remember which codes are a strict prefix of another code (e.g. ...-HL1 and ...-HL1B)
+      for (var a = 0; a < db.length; a++) {
+        for (var b = 0; b < db.length; b++) {
+          if (a !== b && db[b].key.length > db[a].key.length && db[b].key.indexOf(db[a].key) === 0) db[a].ext.push(b);
+        }
+      }
+      return db;
+    }
 
-            // GRANITE & NATURAL STONE CATALOG DATA
-            const graniteCatalog = [
-                {
-                    name: 'Markino Black',
-                    origin: 'Premium Granite Slab',
-                    use: 'Kitchen Tops, Staircases & Flooring',
-                    bg: '#121417',
-                    vein: '#F8FAFC',
-                    fleck: '#B8863B',
-                    desc: 'Deep jet-black granite accented with striking natural white quartz veins. Highly prized for luxury kitchen countertops and modern staircases.'
-                },
-                {
-                    name: 'Markino Silver',
-                    origin: 'Designer Granite',
-                    use: 'Flooring, Wall Cladding & Counters',
-                    bg: '#333942',
-                    vein: '#E2E8F0',
-                    fleck: '#94A3B8',
-                    desc: 'Charcoal-grey granite base with flowing silver-white mineral waves, delivering a contemporary architectural stone look.'
-                },
-                {
-                    name: 'Jaisalmer Gold',
-                    origin: 'Rajasthani Natural Stone',
-                    use: 'Temple Flooring, Borders & Heritage Spaces',
-                    bg: '#D99B38',
-                    vein: '#FEF3C7',
-                    fleck: '#92400E',
-                    desc: 'Warm golden-ochre natural stone from Rajasthan featuring fossilized textures and rich royal warmth.'
-                },
-                {
-                    name: 'Alaska Pink',
-                    origin: 'North Indian Granite',
-                    use: 'Living Room Flooring & Steps',
-                    bg: '#D6A29C',
-                    vein: '#FFF1F2',
-                    fleck: '#334155',
-                    desc: 'Elegant blush-pink granite speckled with dark biotite and white crystal clusters for bright, welcoming interiors.'
-                },
-                {
-                    name: 'Rose Gold',
-                    origin: 'Polished Granite',
-                    use: 'Countertops, Door Frames & Flooring',
-                    bg: '#B87A6E',
-                    vein: '#FDE8E8',
-                    fleck: '#1E293B',
-                    desc: 'Rich terracotta-rose tones blended with warm copper-gold mineral grains and high-gloss mirror polish.'
-                },
-                {
-                    name: 'Q. Brown',
-                    origin: 'Classic Granite',
-                    use: 'Kitchen Platforms & Commercial Floors',
-                    bg: '#5C4033',
-                    vein: '#D6CCC2',
-                    fleck: '#291D18',
-                    desc: 'Deep earthy chocolate-brown granite offering exceptional scratch resistance and warm contrast with light cabinetry.'
-                },
-                {
-                    name: 'Cheema',
-                    origin: 'Rajasthani Granite',
-                    use: 'Heavy-Duty Flooring & Staircases',
-                    bg: '#9C7A6B',
-                    vein: '#F5EBE0',
-                    fleck: '#1E2229',
-                    desc: 'Durable medium-grain pink-brown granite renowned across Bengal for strength, uniform texture, and economical pricing.'
-                },
-                {
-                    name: 'Black Galaxy',
-                    origin: 'South Indian Granite',
-                    use: 'Premium Kitchens & Vanity Tops',
-                    bg: '#0B0D10',
-                    vein: '#334155',
-                    fleck: '#F59E0B',
-                    desc: 'Iconic pitch-black South Indian granite embedded with natural golden-bronze bronzite sparkles.'
-                },
-                {
-                    name: 'South Black',
-                    origin: 'Dense Jet-Black Granite',
-                    use: 'Kitchen Tops, Steps & Frames',
-                    bg: '#181A1F',
-                    vein: '#2D3139',
-                    fleck: '#64748B',
-                    desc: 'Ultra-dense, fine-grained solid black granite from Southern quarries with superior edge-molding and stain resistance.'
-                },
-                {
-                    name: 'Indian Marbles & Others',
-                    origin: 'Makrana, Morwad, Wonder White & More',
-                    use: 'Full-Home Flooring & Pooja Rooms',
-                    bg: '#F1EFEA',
-                    vein: '#94A3B8',
-                    fleck: '#CBD5E1',
-                    desc: 'Classic white and soft-veined Indian marbles prized for natural coolness underfoot, timeless elegance, and custom stone options.'
-                }
-            ];
+    function matchCodes(text, db, limit) {
+      limit = limit || 5;
+      var lines = String(text || '').toUpperCase().replace(/[‒-―−_]/g, '-').split(/[\r\n]+/);
+      var segs = [], seen = {};
+      lines.forEach(function (l) {
+        var k = normalizeKey(l);
+        if (k.length < 5) return;
+        if (k.length > 140) k = k.slice(0, 140);
+        if (!seen[k]) { seen[k] = 1; segs.push(k); }
+      });
+      var costs = new Array(db.length), r, e;
+      for (r = 0; r < db.length; r++) {
+        var K = db[r].key, m = K.length;
+        var maxCost = Math.min(1.6, 0.18 * m + 0.2);
+        var best = Infinity;
+        for (var s = 0; s < segs.length; s++) {
+          var S = segs[s];
+          if (S.length < m - 1) continue;
+          var c = alignCost(K, S, Math.min(best, maxCost));
+          if (c < best) best = c;
+        }
+        costs[r] = best <= maxCost ? best : Infinity;
+      }
+      // if a longer code fits just as well, the shorter prefix code loses the tie
+      var adj = costs.slice();
+      for (r = 0; r < db.length; r++) {
+        if (costs[r] === Infinity) continue;
+        for (e = 0; e < db[r].ext.length; e++) {
+          if (costs[db[r].ext[e]] <= costs[r] + 0.1) { adj[r] = costs[r] + 0.6; break; }
+        }
+      }
+      var out = [];
+      for (r = 0; r < db.length; r++) {
+        if (adj[r] !== Infinity) out.push({ item: db[r].item, cost: Math.round(adj[r] * 100) / 100 });
+      }
+      out.sort(function (a, b) { return a.cost - b.cost; });
+      return out.slice(0, limit);
+    }
 
-            const graniteGrid = document.getElementById('granite-grid');
-            graniteCatalog.forEach(stone => {
-                const isLight = stone.name.includes('Indian Marbles') || stone.name === 'Jaisalmer Gold' || stone.name === 'Alaska Pink';
-                const card = document.createElement('div');
-                card.className = 'rounded-2xl overflow-hidden bg-slatestone-800 border border-slate-700/80 hover:border-brass-500 transition-all duration-300 flex flex-col justify-between group';
-                card.innerHTML = `
-                    <div>
-                        <div class="h-32 w-full relative overflow-hidden" style="background-color: ${stone.bg};">
-                            <svg class="w-full h-full opacity-55" viewBox="0 0 200 120" fill="none" preserveAspectRatio="none">
-                                <path d="M-10 20 Q 60 55, 130 15 T 210 60" stroke="${stone.vein}" stroke-width="2" stroke-opacity="0.5"/>
-                                <path d="M10 95 Q 90 65, 170 105" stroke="${stone.vein}" stroke-width="1.3" stroke-opacity="0.4"/>
-                                <circle cx="40" cy="35" r="2" fill="${stone.fleck}"/>
-                                <circle cx="95" cy="70" r="1.8" fill="${stone.fleck}"/>
-                                <circle cx="155" cy="30" r="2.2" fill="${stone.fleck}"/>
-                                <circle cx="130" cy="90" r="1.5" fill="${stone.fleck}"/>
-                                <circle cx="65" cy="85" r="1.6" fill="${stone.fleck}"/>
-                            </svg>
-                            <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${isLight ? 'bg-slatestone-900/85 text-white' : 'bg-white/90 text-slatestone-900'}">
-                                ${stone.origin}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-display font-bold text-lg text-white group-hover:text-brass-500 transition-colors">${stone.name}</h3>
-                            <p class="text-xs text-brass-400 font-medium mt-0.5">${stone.use}</p>
-                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${stone.desc}</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4 pt-1">
-                        <button type="button" class="stone-quote-btn w-full py-2 px-3 rounded-xl bg-slatestone-900 hover:bg-brass-500 text-alabaster-200 hover:text-slatestone-950 border border-slate-700 hover:border-brass-500 font-semibold text-xs transition-colors cursor-pointer"
-                                data-stone="${stone.name}" data-origin="${stone.origin}" data-use="${stone.use}" data-desc="${stone.desc}">
-                            Check Slab & Fitting Rate
-                        </button>
-                    </div>
-                `;
-                graniteGrid.appendChild(card);
-            });
+    function decide(list) {
+      if (!list || !list.length) return false;
+      var b = list[0], s = list[1];
+      return b.cost <= 1.0 && (!s || s.cost - b.cost >= 0.5);
+    }
 
-            document.querySelectorAll('.stone-quote-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    openProductModal(
-                        btn.dataset.origin,
-                        btn.dataset.stone,
-                        'Recommended for: ' + btn.dataset.use,
-                        btn.dataset.desc
-                    );
-                });
-            });
+    /* ===================== image preprocessing ===================== */
+    // variant 0: contrast-stretched grayscale (auto-invert dark backgrounds)
+    // variant 1: Otsu black/white
+    function prepCanvas(cv, variant) {
+      var w = cv.width, h = cv.height;
+      var ctx = cv.getContext('2d', { willReadFrequently: true });
+      var img = ctx.getImageData(0, 0, w, h), d = img.data, N = w * h;
+      var g = new Uint8ClampedArray(N), hist = new Uint32Array(256), i, p;
+      for (i = 0, p = 0; i < N; i++, p += 4) {
+        var v0 = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8; g[i] = v0; hist[v0]++;
+      }
+      var lo, hi, acc = 0, t = N * 0.02;
+      for (lo = 0; lo < 255; lo++) { acc += hist[lo]; if (acc >= t) break; }
+      acc = 0;
+      for (hi = 255; hi > 0; hi--) { acc += hist[hi]; if (acc >= t) break; }
+      if (hi - lo < 24) { var mid = (hi + lo) >> 1; lo = Math.max(0, mid - 12); hi = Math.min(255, mid + 12); }
+      var sc = 255 / (hi - lo), sum = 0;
+      for (i = 0; i < N; i++) { var v = (g[i] - lo) * sc; v = v < 0 ? 0 : v > 255 ? 255 : v; g[i] = v; sum += v; }
+      var mean = sum / N;
+      if (variant === 1) {
+        var h2 = new Uint32Array(256), sumAll = 0;
+        for (i = 0; i < N; i++) h2[g[i] | 0]++;
+        for (i = 0; i < 256; i++) sumAll += i * h2[i];
+        var wB = 0, sumB = 0, maxVar = -1, thr = 128;
+        for (i = 0; i < 256; i++) {
+          wB += h2[i]; if (!wB) continue;
+          var wF = N - wB; if (!wF) break;
+          sumB += i * h2[i];
+          var mB = sumB / wB, mF = (sumAll - sumB) / wF;
+          var vb = wB * wF * (mB - mF) * (mB - mF);
+          if (vb > maxVar) { maxVar = vb; thr = i; }
+        }
+        var white = 0;
+        for (i = 0; i < N; i++) { var on = g[i] > thr; g[i] = on ? 255 : 0; if (on) white++; }
+        if (white < N / 2) for (i = 0; i < N; i++) g[i] = 255 - g[i];
+      } else if (mean < 110) {
+        for (i = 0; i < N; i++) g[i] = 255 - g[i];
+      }
+      for (i = 0, p = 0; i < N; i++, p += 4) { d[p] = d[p + 1] = d[p + 2] = g[i]; d[p + 3] = 255; }
+      ctx.putImageData(img, 0, 0);
+      var pad = Math.round(Math.max(10, h * 0.12));
+      var out = document.createElement('canvas');
+      out.width = w + 2 * pad; out.height = h + 2 * pad;
+      var o = out.getContext('2d');
+      o.fillStyle = '#fff'; o.fillRect(0, 0, out.width, out.height);
+      o.drawImage(cv, pad, pad);
+      return out;
+    }
 
-            // MODAL CONTROLLER
-            const productModal = document.getElementById('product-modal');
-            const closeModalBtn = document.getElementById('close-modal-btn');
+    window.BECF = { matchCodes: matchCodes, buildDB: buildDB, decide: decide, prepCanvas: prepCanvas, normalizeKey: normalizeKey };
 
-            function openProductModal(badge, title, subtitle, desc) {
-                document.getElementById('modal-badge').textContent = badge;
-                document.getElementById('modal-title').textContent = title;
-                document.getElementById('modal-subtitle').textContent = subtitle;
-                document.getElementById('modal-desc').textContent = desc;
-                
-                const waText = `Hello Bhagat Enterprise, I would like to enquire about *${title}* (${badge}). Please share availability and retail/wholesale/installation rates.`;
-                document.getElementById('modal-whatsapp-link').href = `https://wa.me/918902529548?text=${encodeURIComponent(waText)}`;
-                
-                productModal.classList.remove('hidden');
-                productModal.classList.add('flex');
-            }
+    /* ===================== state ===================== */
+    var pkg = null;
+    var CODE_DATA = [];
+    var DB = [];
+    var codeMap = new Map();
+    var normalizedCodeMap = new Map();
+    var appStarted = false;
 
-            closeModalBtn.addEventListener('click', () => {
-                productModal.classList.add('hidden');
-                productModal.classList.remove('flex');
-            });
+    /* ===================== unlock flow ===================== */
+    function showLockMsg(msg, ok) {
+      var el = $('lockMsg'); el.textContent = msg; el.className = 'lock-msg' + (ok ? ' ok' : '');
+    }
 
-            productModal.addEventListener('click', (e) => {
-                if (e.target === productModal) {
-                    productModal.classList.add('hidden');
-                    productModal.classList.remove('flex');
-                }
-            });
+    async function boot() {
+      registerSW();
+      $('retryBtn').hidden = true;
+      $('unlockForm').hidden = true;
+      showLockMsg('');
+      $('lockSub').textContent = 'ডেটা লোড হচ্ছে…';
 
-            // INTERACTIVE TILE & FLOORING AREA CALCULATOR
-            const calcLength = document.getElementById('calc-length');
-            const calcWidth = document.getElementById('calc-width');
-            const calcTileSize = document.getElementById('calc-tile-size');
-            const calcPcsBox = document.getElementById('calc-pcs-box');
-            const calcWastage = document.getElementById('calc-wastage');
+      if (!window.isSecureContext || !window.crypto || !crypto.subtle) {
+        $('lockSub').textContent = '';
+        showLockMsg('এই পেজটা https লিংক থেকে খুলতে হবে (ফোনের ফাইল থেকে সরাসরি খুললে চলবে না)।');
+        return;
+      }
+      try {
+        var r = await fetch('data.enc', { cache: 'no-cache' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        pkg = await r.json();
+        if (!pkg || pkg.v !== 1 || !pkg.ct || !pkg.salt || !pkg.iv || !pkg.iter) throw new Error('bad file');
+      } catch (e) {
+        $('lockSub').textContent = '';
+        showLockMsg('data.enc ফাইলটা পাওয়া যায়নি। GitHub-এ ঠিক নামে আপলোড হয়েছে কিনা দেখুন, আর নেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।');
+        $('retryBtn').hidden = false;
+        return;
+      }
+      // remembered key on this phone?
+      try {
+        var saved = await kvGet('key');
+        if (saved && saved.salt === pkg.salt && saved.key) {
+          var data = await decryptWithKey(saved.key, pkg);
+          startApp(data);
+          return;
+        }
+      } catch (e) { /* fall through to password */ }
 
-            const resBaseArea = document.getElementById('res-base-area');
-            const resTotalSqft = document.getElementById('res-total-sqft');
-            const resTilesCount = document.getElementById('res-tiles-count');
-            const resBoxesCount = document.getElementById('res-boxes-count');
-            const calcWhatsappBtn = document.getElementById('calc-whatsapp-btn');
+      $('lockSub').textContent = 'আপনার ডেটা তালাবদ্ধ আছে। পাসওয়ার্ড দিন।';
+      $('unlockForm').hidden = false;
+      $('pwInput').focus();
+    }
 
-            calcTileSize.addEventListener('change', () => {
-                const selectedOption = calcTileSize.options[calcTileSize.selectedIndex];
-                if (selectedOption && selectedOption.dataset.pcs) {
-                    calcPcsBox.value = selectedOption.dataset.pcs;
-                }
-                updateCalculator();
-            });
+    $('retryBtn').addEventListener('click', boot);
+    $('eyeBtn').addEventListener('click', function () {
+      var pw = $('pwInput'); pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+    $('unlockForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var pw = $('pwInput').value;
+      if (!pw) return;
+      $('unlockBtn').disabled = true;
+      showLockMsg('যাচাই হচ্ছে… একটু অপেক্ষা করুন', true);
+      await sleep(40);
+      try {
+        var key = await deriveKey(pw, pkg);
+        var data = await decryptWithKey(key, pkg);
+        if ($('rememberChk').checked) { try { await kvSet('key', { salt: pkg.salt, key: key }); } catch (_) {} }
+        else { try { await kvDel('key'); } catch (_) {} }
+        $('pwInput').value = '';
+        showLockMsg('');
+        startApp(data);
+      } catch (err) {
+        showLockMsg('পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।');
+      } finally {
+        $('unlockBtn').disabled = false;
+      }
+    });
 
-            function updateCalculator() {
-                const len = Math.max(0, parseFloat(calcLength.value) || 0);
-                const wid = Math.max(0, parseFloat(calcWidth.value) || 0);
-                const sqftPerTile = parseFloat(calcTileSize.value) || 4;
-                const pcsPerBox = Math.max(1, parseInt(calcPcsBox.value, 10) || 1);
-                const addWastage = calcWastage.checked;
+    $('lockBtn').addEventListener('click', async function () {
+      try { await kvDel('key'); } catch (_) {}
+      location.reload();
+    });
 
-                const selectedOption = calcTileSize.options[calcTileSize.selectedIndex];
-                const sizeLabel = selectedOption ? selectedOption.dataset.label : 'Standard Tile';
+    /* ===================== app ===================== */
+    var inputEl = $('beCodeInput'), clearBtn = $('clearBtn'), suggestionsEl = $('suggestionsList'), statusHintEl = $('statusHint');
+    var outSupplier = $('outSupplier'), outSupplierCode = $('outSupplierCode'), outSupplierPdf = $('outSupplierPdf');
+    var outSize = $('outSize'), outFinish = $('outFinish'), outCataloguePage = $('outCataloguePage');
+    var outCopyDraft = $('outCopyDraft'), copyBtn = $('copyBtn');
+    var currentDraftText = '', activeIndex = -1, currentMatches = [];
 
-                const netSqft = len * wid;
-                const totalSqft = addWastage ? netSqft * 1.10 : netSqft;
-                const tilesNeeded = Math.ceil(totalSqft / sqftPerTile);
-                const boxesNeeded = Math.ceil(tilesNeeded / pcsPerBox);
+    function startApp(data) {
+      if (!Array.isArray(data) || !data.length) { showLockMsg('ডেটা ফাইলটা ঠিক নেই।'); return; }
+      CODE_DATA = data;
+      DB = buildDB(CODE_DATA);
+      codeMap = new Map(); normalizedCodeMap = new Map();
+      CODE_DATA.forEach(function (item) {
+        codeMap.set(item.c.toUpperCase(), item);
+        normalizedCodeMap.set(normalizeKey(item.c), item);
+      });
+      $('lockScreen').hidden = true;
+      $('appContainer').hidden = false;
+      clearOutputs();
+      if (!appStarted) { appStarted = true; bindAppEvents(); }
+      setTimeout(warmUp, 1500);
+    }
 
-                resBaseArea.textContent = addWastage 
-                    ? `Net: ${netSqft.toFixed(1)} sq.ft + 10% buffer` 
-                    : `Net: ${netSqft.toFixed(1)} sq.ft (No buffer)`;
-                resTotalSqft.textContent = totalSqft.toFixed(1);
-                resTilesCount.textContent = tilesNeeded;
-                resBoxesCount.textContent = boxesNeeded;
+    function readyHint() { return CODE_DATA.length + ' codes ready • Scan or type to search'; }
 
-                const waMsg = `Hello Bhagat Enterprise, I calculated my tile requirement on your website:\n` +
-                    `• Room Size: ${len} ft × ${wid} ft (${netSqft.toFixed(1)} sq.ft)\n` +
-                    `• Tile Size: ${sizeLabel}\n` +
-                    `• Wastage Buffer: ${addWastage ? 'Yes (+10%)' : 'No'}\n` +
-                    `• Estimated Total: ${totalSqft.toFixed(1)} sq.ft (~${tilesNeeded} tiles / *${boxesNeeded} boxes*)\n` +
-                    `Please share available designs, box rates, and installation charges if needed.`;
+    function formatDraftSize(sizeStr) {
+      if (!sizeStr) return '';
+      return sizeStr.replace(/\s+in\b/gi, 'in').trim();
+    }
+    function setBoxValue(el, val) {
+      if (val && String(val).trim() !== '') {
+        el.textContent = val; el.classList.remove('empty-val'); el.classList.add('has-value');
+      } else {
+        el.textContent = '—'; el.classList.remove('has-value'); el.classList.add('empty-val');
+      }
+    }
+    function clearOutputs(hintText, hintClass) {
+      setBoxValue(outSupplier, ''); setBoxValue(outSupplierCode, ''); setBoxValue(outSupplierPdf, '');
+      setBoxValue(outSize, ''); setBoxValue(outFinish, ''); setBoxValue(outCataloguePage, '');
+      currentDraftText = '';
+      outCopyDraft.textContent = 'Waiting for BE Code...';
+      outCopyDraft.classList.add('empty-val');
+      statusHintEl.textContent = hintText || readyHint();
+      statusHintEl.className = 'status-hint ' + (hintClass || '');
+    }
+    function populateRecord(item) {
+      setBoxValue(outSupplier, item.s); setBoxValue(outSupplierCode, item.sc); setBoxValue(outSupplierPdf, item.sp);
+      setBoxValue(outSize, item.sz); setBoxValue(outFinish, item.f); setBoxValue(outCataloguePage, item.cp);
+      var cleanSize = formatDraftSize(item.sz);
+      var suppCode = item.sc ? item.sc.trim() : '';
+      if (cleanSize && suppCode) currentDraftText = cleanSize + '-' + suppCode + ' =  box';
+      else if (suppCode) currentDraftText = suppCode + ' =  box';
+      else currentDraftText = '';
+      if (currentDraftText) { outCopyDraft.textContent = currentDraftText; outCopyDraft.classList.remove('empty-val'); }
+      else { outCopyDraft.textContent = '—'; outCopyDraft.classList.add('empty-val'); }
+      statusHintEl.textContent = 'Matched: ' + item.c;
+      statusHintEl.className = 'status-hint found';
+    }
 
-                calcWhatsappBtn.href = `https://wa.me/918902529548?text=${encodeURIComponent(waMsg)}`;
-            }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-            [calcLength, calcWidth, calcPcsBox].forEach(el => el.addEventListener('input', updateCalculator));
-            calcWastage.addEventListener('change', updateCalculator);
-            updateCalculator();
+    function renderSuggestions(query) {
+      var q = query.trim().toUpperCase();
+      var nq = normalizeKey(query);
+      if (!q) { suggestionsEl.classList.remove('open'); suggestionsEl.innerHTML = ''; currentMatches = []; activeIndex = -1; return; }
+      var starts = [], contains = [];
+      for (var i = 0; i < CODE_DATA.length; i++) {
+        var item = CODE_DATA[i];
+        var codeUp = item.c.toUpperCase();
+        var nk = normalizeKey(item.c);
+        if (codeUp.indexOf(q) === 0 || (nq && nk.indexOf(nq) === 0)) starts.push(item);
+        else if (codeUp.indexOf(q) >= 0 || (nq && nk.indexOf(nq) >= 0) || item.sc.toUpperCase().indexOf(q) >= 0) contains.push(item);
+        if (starts.length + contains.length >= 25) break;
+      }
+      currentMatches = starts.concat(contains).slice(0, 20);
+      activeIndex = -1;
+      if (currentMatches.length === 0) { suggestionsEl.classList.remove('open'); suggestionsEl.innerHTML = ''; return; }
+      suggestionsEl.innerHTML = currentMatches.map(function (item, idx) {
+        return '<div class="suggestion-item" data-index="' + idx + '"><span class="sug-code">' + esc(item.c) + '</span><span class="sug-meta">' + esc(item.s) + ' • ' + esc(item.sc) + '</span></div>';
+      }).join('');
+      suggestionsEl.classList.add('open');
+      suggestionsEl.querySelectorAll('.suggestion-item').forEach(function (el) {
+        el.addEventListener('click', function () { selectSuggestion(currentMatches[parseInt(el.getAttribute('data-index'), 10)]); });
+      });
+    }
+    function selectSuggestion(item) {
+      if (!item) return;
+      inputEl.value = item.c;
+      clearBtn.classList.add('visible');
+      suggestionsEl.classList.remove('open');
+      populateRecord(item);
+    }
+    function handleInputChange() {
+      var rawVal = inputEl.value;
+      var trimmedUpper = rawVal.trim().toUpperCase();
+      if (rawVal.length > 0) clearBtn.classList.add('visible');
+      else { clearBtn.classList.remove('visible'); suggestionsEl.classList.remove('open'); clearOutputs(); return; }
+      if (codeMap.has(trimmedUpper)) {
+        populateRecord(codeMap.get(trimmedUpper)); suggestionsEl.classList.remove('open');
+      } else if (normalizedCodeMap.has(normalizeKey(trimmedUpper))) {
+        var matched = normalizedCodeMap.get(normalizeKey(trimmedUpper));
+        inputEl.value = matched.c; populateRecord(matched); suggestionsEl.classList.remove('open');
+      } else {
+        clearOutputs('Select from list or finish typing code...', '');
+        renderSuggestions(rawVal);
+      }
+    }
 
-            // QUICK INQUIRY FORM HANDLER
-            const inquiryForm = document.getElementById('inquiry-form');
-            const saveQuoteModalBtn = document.getElementById('save-quote-modal-btn');
+    function bindAppEvents() {
+      inputEl.addEventListener('input', handleInputChange);
+      inputEl.addEventListener('focus', function () {
+        if (inputEl.value.trim() && !codeMap.has(inputEl.value.trim().toUpperCase())) renderSuggestions(inputEl.value);
+      });
+      inputEl.addEventListener('keydown', function (e) {
+        if (!suggestionsEl.classList.contains('open') || currentMatches.length === 0) return;
+        var items = suggestionsEl.querySelectorAll('.suggestion-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault(); activeIndex = (activeIndex + 1) % currentMatches.length;
+          items.forEach(function (el, i) { el.classList.toggle('active', i === activeIndex); });
+          items[activeIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault(); activeIndex = (activeIndex - 1 + currentMatches.length) % currentMatches.length;
+          items.forEach(function (el, i) { el.classList.toggle('active', i === activeIndex); });
+          items[activeIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (activeIndex >= 0 && currentMatches[activeIndex]) selectSuggestion(currentMatches[activeIndex]);
+          else if (currentMatches.length > 0) selectSuggestion(currentMatches[0]);
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.input-wrapper')) suggestionsEl.classList.remove('open');
+      });
+      clearBtn.addEventListener('click', function () {
+        inputEl.value = ''; clearBtn.classList.remove('visible'); suggestionsEl.classList.remove('open'); clearOutputs(); inputEl.focus();
+      });
+      copyBtn.addEventListener('click', async function () {
+        if (!currentDraftText) {
+          statusHintEl.textContent = 'Enter a valid BE Code first to copy';
+          statusHintEl.className = 'status-hint not-found';
+          return;
+        }
+        var success = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(currentDraftText); success = true; }
+        } catch (err) { success = false; }
+        if (!success) {
+          var ta = document.createElement('textarea');
+          ta.value = currentDraftText; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          try { success = document.execCommand('copy'); } catch (err) { success = false; }
+          document.body.removeChild(ta);
+        }
+        if (success) {
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied ✓'; copyBtn.classList.add('copied');
+          setTimeout(function () { copyBtn.textContent = orig; copyBtn.classList.remove('copied'); }, 1600);
+        }
+      });
+      bindScanner();
+    }
 
-            function buildInquiryMessage() {
-                const name = document.getElementById('inq-name').value.trim() || 'Customer';
-                const phone = document.getElementById('inq-phone').value.trim() || 'Not provided';
-                const role = document.getElementById('inq-role').value;
-                const category = document.getElementById('inq-category').value;
-                const area = document.getElementById('inq-area').value.trim() || 'Not specified';
-                const location = document.getElementById('inq-location').value.trim() || 'North 24 Parganas';
-                const message = document.getElementById('inq-message').value.trim() || 'Please share catalog & rates.';
+    /* ===================== OCR engine ===================== */
+    var ocr = { promise: null, psm: null };
 
-                return {
-                    name, phone, role, category, area, location, message,
-                    text: `Hello Bhagat Enterprise, I would like a quote:\n` +
-                          `• Name: ${name}\n` +
-                          `• Service Mode: ${role}\n` +
-                          `• Contact: ${phone}\n` +
-                          `• Category: ${category}\n` +
-                          `• Approx. Qty/Area: ${area}\n` +
-                          `• Site / Delivery Location: ${location}\n` +
-                          `• Requirement: ${message}`
-                };
-            }
-
-            inquiryForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const data = buildInquiryMessage();
-                const waUrl = `https://wa.me/918902529548?text=${encodeURIComponent(data.text)}`;
-                showToast('Opening WhatsApp with your formatted quote request...');
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-            });
-
-            saveQuoteModalBtn.addEventListener('click', () => {
-                const data = buildInquiryMessage();
-                openProductModal(
-                    data.role,
-                    `Quote Summary for ${data.name}`,
-                    `${data.category} • Location: ${data.location} • Area: ${data.area}`,
-                    data.message
-                );
-            });
+    function ensureTesseractScript() {
+      if (typeof Tesseract !== 'undefined') return Promise.resolve();
+      return new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.onload = function () { res(); };
+        s.onerror = function () { rej(new Error('ENGINE_MISSING')); };
+        document.head.appendChild(s);
+      });
+    }
+    function getWorker() {
+      if (ocr.promise) return ocr.promise;
+      ocr.promise = (async function () {
+        await ensureTesseractScript();
+        if (typeof Tesseract === 'undefined') throw new Error('ENGINE_MISSING');
+        var w = await Tesseract.createWorker('eng', 1, {});
+        await w.setParameters({
+          tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',
+          preserve_interword_spaces: '0',
+          user_defined_dpi: '300'
         });
-    </script>
+        ocr.psm = null;
+        return w;
+      })();
+      ocr.promise.catch(function () { ocr.promise = null; });
+      return ocr.promise;
+    }
+    async function setPsm(w, psm) {
+      if (ocr.psm !== psm) { await w.setParameters({ tessedit_pageseg_mode: String(psm) }); ocr.psm = psm; }
+    }
+
+    /* ===================== offline readiness ===================== */
+    function setChip(text, cls) { var c = $('offlineChip'); c.textContent = text; c.className = 'chip ' + (cls || ''); }
+    function registerSW() {
+      if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+    async function waitSwControl() {
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        await Promise.race([navigator.serviceWorker.ready, sleep(4000)]);
+        if (!navigator.serviceWorker.controller) {
+          await Promise.race([new Promise(function (r) { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); }), sleep(2500)]);
+        }
+      } catch (_) {}
+    }
+    var warmed = false;
+    async function warmUp() {
+      if (warmed) return;
+      var wasReady = false;
+      try { wasReady = localStorage.getItem('becf_ocr_ready') === '1'; } catch (_) {}
+      if (!navigator.onLine && !wasReady) { setChip('⚠ অফলাইনের জন্য প্রস্তুত নয় — নেট চালু করে একবার খুলুন', 'warn'); return; }
+      setChip(wasReady ? '⏳ যাচাই হচ্ছে…' : '⏳ অফলাইন ব্যবস্থা তৈরি হচ্ছে (একবারই)…', '');
+      try {
+        await waitSwControl();
+        var w = await getWorker();
+        var c = document.createElement('canvas'); c.width = 240; c.height = 70;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 240, 70); x.fillStyle = '#000'; x.font = 'bold 40px sans-serif'; x.fillText('BE-01', 20, 52);
+        await setPsm(w, 7);
+        await w.recognize(c);
+        warmed = true;
+        try { localStorage.setItem('becf_ocr_ready', '1'); } catch (_) {}
+        setChip('✓ অফলাইনে চলার জন্য প্রস্তুত', 'ok');
+      } catch (e) {
+        if (wasReady) setChip('✓ অফলাইনে প্রস্তুত (স্ক্যান চেক হয়নি)', 'ok');
+        else setChip('⚠ স্ক্যানার প্রস্তুত নয় — নেট চালু করে আবার খুলুন', 'warn');
+      }
+    }
+
+    /* ===================== scanner ===================== */
+    var scannerModal = $('scannerModal'), cameraVideo = $('cameraVideo'), scanStatusEl = $('scanStatus'), scanRawEl = $('scanRaw'), candListEl = $('candList');
+    var scan = { stream: null, track: null, running: false, busy: false, timer: null, votes: [], variant: 0, force: false, torchOn: false };
+    var photo = { img: null, sel: null, dw: 0, dh: 0, k: 1, drag: null, busy: false };
+
+    function setScanStatus(msg, isErr) { scanStatusEl.textContent = msg; scanStatusEl.className = 'scan-status' + (isErr ? ' error' : ''); }
+    function setRaw(text) {
+      var t = String(text || '').replace(/\s+/g, ' ').trim();
+      scanRawEl.textContent = t ? 'পড়া লেখা: ' + t.slice(0, 60) : '';
+    }
+    function clearCands() { candListEl.innerHTML = ''; }
+    function showCands(list) {
+      clearCands();
+      list.forEach(function (r) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cand-btn';
+        b.innerHTML = '<span class="sug-code">' + esc(r.item.c) + '</span><span class="sug-meta">' + esc(r.item.s) + ' • ' + esc(r.item.sc) + '</span>';
+        b.addEventListener('click', function () { acceptItem(r.item); });
+        candListEl.appendChild(b);
+      });
+    }
+    function acceptItem(item) {
+      closeScanner();
+      selectSuggestion(item);
+      try { if (navigator.vibrate) navigator.vibrate(70); } catch (_) {}
+    }
+
+    function scanErrorMsg(e) {
+      var m = (e && e.message) || '';
+      if (m === 'ENGINE_MISSING') return 'স্ক্যানার ইঞ্জিন লোড হয়নি। নেট চালু করে একবার পেজ রিফ্রেশ করুন।';
+      return 'লেখা পড়তে সমস্যা হয়েছে। নেট চালু করে একবার চেষ্টা করুন (প্রথমবার ইঞ্জিন নামাতে হয়)।';
+    }
+
+    async function startCamera() {
+      setScanStatus('ক্যামেরা চালু হচ্ছে…');
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setScanStatus('এই পেজে লাইভ ক্যামেরা চলবে না — নিচের 📷 Photo বা 🖼 Gallery চাপুন।', true);
+        return false;
+      }
+      try {
+        scan.stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false
+        });
+        cameraVideo.srcObject = scan.stream;
+        try { await cameraVideo.play(); } catch (_) {}
+        scan.track = scan.stream.getVideoTracks()[0];
+        try { await scan.track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (_) {}
+        var caps = scan.track.getCapabilities ? scan.track.getCapabilities() : {};
+        $('torchBtn').hidden = !(caps && caps.torch);
+        return true;
+      } catch (err) {
+        var n = err && err.name;
+        if (n === 'NotAllowedError' || n === 'SecurityError') setScanStatus('ক্যামেরার অনুমতি দেওয়া হয়নি। Chrome-এর সাইট সেটিংসে Camera → Allow করুন, অথবা নিচের 📷 Photo চাপুন।', true);
+        else if (n === 'NotFoundError' || n === 'OverconstrainedError') setScanStatus('ক্যামেরা পাওয়া যায়নি — নিচের 📷 Photo চাপুন।', true);
+        else setScanStatus('লাইভ ক্যামেরা চালু হয়নি — নিচের 📷 Photo বা 🖼 Gallery চাপুন।', true);
+        return false;
+      }
+    }
+    function stopCamera() {
+      scan.running = false;
+      clearTimeout(scan.timer);
+      if (scan.stream) { scan.stream.getTracks().forEach(function (t) { t.stop(); }); scan.stream = null; }
+      scan.track = null; scan.torchOn = false;
+      cameraVideo.srcObject = null;
+    }
+
+    // crop = the blue guide box (plus a small margin), mapped through object-fit: cover
+    function grabLiveCrop() {
+      var vw = cameraVideo.videoWidth, vh = cameraVideo.videoHeight;
+      if (!vw || !vh) return null;
+      var vp = $('videoViewport').getBoundingClientRect(), bx = $('scanBox').getBoundingClientRect();
+      if (!vp.width || !bx.width) return null;
+      var sc = Math.max(vp.width / vw, vp.height / vh);
+      var offX = (vp.width - vw * sc) / 2, offY = (vp.height - vh * sc) / 2;
+      var padX = bx.width * 0.04, padY = bx.height * 0.18;
+      var x = (bx.left - vp.left - padX - offX) / sc, y = (bx.top - vp.top - padY - offY) / sc;
+      var w = (bx.width + 2 * padX) / sc, h = (bx.height + 2 * padY) / sc;
+      if (x < 0) { w += x; x = 0; } if (y < 0) { h += y; y = 0; }
+      if (x + w > vw) w = vw - x; if (y + h > vh) h = vh - y;
+      if (w < 20 || h < 10) return null;
+      var k = Math.min(1, 1400 / w);
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      cv.getContext('2d', { willReadFrequently: true }).drawImage(cameraVideo, x, y, w, h, 0, 0, cv.width, cv.height);
+      return cv;
+    }
+
+    async function liveLoop() {
+      if (!scan.running || scan.busy) return;
+      scan.busy = true;
+      try {
+        var crop = grabLiveCrop();
+        if (crop) {
+          setScanStatus(ocr.promise ? 'কোড খোঁজা হচ্ছে…' : 'স্ক্যানার প্রস্তুত হচ্ছে… একটু অপেক্ষা');
+          var w = await getWorker();
+          await setPsm(w, 7);
+          var prepped = prepCanvas(crop, (scan.variant++) % 2);
+          var res = await w.recognize(prepped);
+          if (!scan.running) return;
+          handleLiveResult(res && res.data ? res.data.text : '');
+        }
+      } catch (e) {
+        if (scan.running) { setScanStatus(scanErrorMsg(e), true); scan.running = false; }
+      } finally {
+        scan.busy = false;
+      }
+      if (scan.running) scan.timer = setTimeout(liveLoop, 120);
+    }
+
+    function handleLiveResult(text) {
+      setRaw(text);
+      var list = matchCodes(text, DB, 5);
+      var now = Date.now();
+      scan.votes = scan.votes.filter(function (v) { return now - v.t < 4500; });
+      if (decide(list)) {
+        var code = list[0].item.c;
+        scan.votes.push({ code: code, t: now });
+        var n = scan.votes.filter(function (v) { return v.code === code; }).length;
+        var need = scan.force ? 1 : 2;
+        scan.force = false;
+        if (n >= need) { acceptItem(list[0].item); return; }
+        setScanStatus('পড়া হচ্ছে: ' + code + ' … স্থির ধরে রাখুন');
+        showCands(list.slice(0, 1));
+      } else if (list.length) {
+        scan.force = false;
+        setScanStatus('পরিষ্কার পড়া যাচ্ছে না — নিচের কোনটা? অথবা আরেকটু কাছে/স্থির ধরুন');
+        showCands(list.slice(0, 3));
+      } else {
+        scan.force = false;
+        setScanStatus('কোড খোঁজা হচ্ছে… নীল বক্সের ভেতরে ধরুন');
+        clearCands();
+      }
+    }
+
+    async function openScanner() {
+      scannerModal.classList.add('open');
+      resetScannerUI();
+      var ok = await startCamera();
+      if (!scannerModal.classList.contains('open')) { stopCamera(); return; }
+      if (ok) {
+        setScanStatus('কোডটা নীল বক্সের ভেতরে ধরুন — নিজে থেকে পড়বে');
+        scan.running = true; scan.busy = false;
+        liveLoop();
+      }
+    }
+    function resetScannerUI() {
+      $('liveStage').hidden = false; $('liveActions').hidden = false;
+      $('photoStage').classList.remove('open');
+      clearCands(); setRaw(''); scan.votes = []; scan.force = false; scan.variant = 0;
+    }
+    function closeScanner() {
+      stopCamera();
+      photo.img = null; photo.sel = null;
+      scannerModal.classList.remove('open');
+    }
+
+    /* ---------- photo mode ---------- */
+    function pdraw() {
+      var cv = $('photoCanvas'), ctx = cv.getContext('2d');
+      ctx.drawImage(photo.img, 0, 0, photo.dw, photo.dh);
+      if (photo.sel) {
+        var s = photo.sel;
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(0, 0, photo.dw, s.y);
+        ctx.fillRect(0, s.y + s.h, photo.dw, photo.dh - s.y - s.h);
+        ctx.fillRect(0, s.y, s.x, s.h);
+        ctx.fillRect(s.x + s.w, s.y, photo.dw - s.x - s.w, s.h);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = Math.max(2, photo.dw / 300);
+        ctx.strokeRect(s.x, s.y, s.w, s.h);
+      }
+    }
+    function openPhoto(file) {
+      if (!file) return;
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        stopCamera();
+        clearCands(); setRaw('');
+        photo.img = img; photo.sel = null;
+        photo.dw = Math.min(1000, img.naturalWidth);
+        photo.dh = Math.round(img.naturalHeight * photo.dw / img.naturalWidth);
+        photo.k = img.naturalWidth / photo.dw;
+        var cv = $('photoCanvas'); cv.width = photo.dw; cv.height = photo.dh;
+        $('liveStage').hidden = true; $('liveActions').hidden = true;
+        $('photoStage').classList.add('open');
+        pdraw();
+        setScanStatus('বক্স না আঁকলে "পুরো ছবি" চাপুন');
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); setScanStatus('ছবিটা খোলা যায়নি।', true); };
+      img.src = url;
+    }
+    function ppos(e) {
+      var cv = $('photoCanvas'), r = cv.getBoundingClientRect();
+      var x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height;
+      return { x: Math.max(0, Math.min(cv.width, x)), y: Math.max(0, Math.min(cv.height, y)) };
+    }
+    function cropFromPhoto(sel) {
+      var x = sel.x * photo.k, y = sel.y * photo.k, w = sel.w * photo.k, h = sel.h * photo.k;
+      var f = 1;
+      if (w < 700) f = Math.min(3, 900 / w);
+      if (w * f > 1600) f = 1600 / w;
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(10, Math.round(w * f)); cv.height = Math.max(10, Math.round(h * f));
+      cv.getContext('2d', { willReadFrequently: true }).drawImage(photo.img, x, y, w, h, 0, 0, cv.width, cv.height);
+      return cv;
+    }
+    function wholeFromPhoto() {
+      var W = photo.img.naturalWidth, H = photo.img.naturalHeight, f = Math.min(1, 2000 / Math.max(W, H));
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(W * f); cv.height = Math.round(H * f);
+      cv.getContext('2d', { willReadFrequently: true }).drawImage(photo.img, 0, 0, cv.width, cv.height);
+      return cv;
+    }
+    function cloneCanvas(src) {
+      var c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+      c.getContext('2d', { willReadFrequently: true }).drawImage(src, 0, 0); return c;
+    }
+    async function readPhoto(mode) {
+      if (photo.busy || !photo.img) return;
+      if (mode === 'sel' && !photo.sel) { setScanStatus('আগে কোডের উপর আঙুল টেনে বক্স আঁকুন।', true); return; }
+      photo.busy = true; clearCands();
+      ['readSelBtn', 'readFullBtn'].forEach(function (id) { $(id).disabled = true; });
+      setScanStatus('পড়া হচ্ছে… একটু অপেক্ষা করুন');
+      try {
+        var w = await getWorker();
+        var src, passes;
+        if (mode === 'sel') { src = cropFromPhoto(photo.sel); passes = [[0, 6], [1, 6], [0, 7], [1, 7]]; }
+        else { src = wholeFromPhoto(); passes = [[0, 11], [1, 11], [0, 6]]; }
+        var merged = {}, lastText = '';
+        for (var i = 0; i < passes.length; i++) {
+          await setPsm(w, passes[i][1]);
+          var res = await w.recognize(prepCanvas(cloneCanvas(src), passes[i][0]));
+          lastText = (res && res.data && res.data.text) || lastText;
+          matchCodes(res && res.data ? res.data.text : '', DB, 8).forEach(function (r) {
+            var key = r.item.c;
+            if (!merged[key] || r.cost < merged[key].cost) merged[key] = r;
+          });
+          var arr = Object.keys(merged).map(function (k) { return merged[k]; }).sort(function (a, b) { return a.cost - b.cost; });
+          if (decide(arr)) {
+            if (mode === 'sel' || arr.filter(function (r) { return r.cost <= 0.35; }).length === 1) { acceptItem(arr[0].item); return; }
+          }
+        }
+        setRaw(lastText);
+        var fin = Object.keys(merged).map(function (k) { return merged[k]; }).sort(function (a, b) { return a.cost - b.cost; });
+        if (!fin.length) setScanStatus('কোড মেলেনি। শুধু কোডটুকু ঘিরে ছোট বক্স আঁকুন, বা আরও কাছ থেকে পরিষ্কার ছবি তুলুন।', true);
+        else { setScanStatus('কোনটা? একটায় চাপুন'); showCands(fin.slice(0, mode === 'sel' ? 3 : 6)); }
+      } catch (e) {
+        setScanStatus(scanErrorMsg(e), true);
+      } finally {
+        photo.busy = false;
+        ['readSelBtn', 'readFullBtn'].forEach(function (id) { $(id).disabled = false; });
+      }
+    }
+
+    function bindScanner() {
+      $('openScannerBtn').addEventListener('click', openScanner);
+      $('closeScannerBtn').addEventListener('click', closeScanner);
+      $('captureScanBtn').addEventListener('click', function () {
+        if (!scan.stream) { openScanner(); return; }
+        scan.force = true;
+        if (!scan.busy) { clearTimeout(scan.timer); if (scan.running) liveLoop(); }
+      });
+      $('torchBtn').addEventListener('click', async function () {
+        if (!scan.track) return;
+        try { scan.torchOn = !scan.torchOn; await scan.track.applyConstraints({ advanced: [{ torch: scan.torchOn }] }); }
+        catch (_) { scan.torchOn = false; }
+      });
+      $('imageFileInput').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; openPhoto(f); });
+      $('galleryFileInput').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; openPhoto(f); });
+      $('readSelBtn').addEventListener('click', function () { readPhoto('sel'); });
+      $('readFullBtn').addEventListener('click', function () { readPhoto('full'); });
+      $('backLiveBtn').addEventListener('click', function () { photo.img = null; photo.sel = null; openScanner(); });
+
+      var pc = $('photoCanvas');
+      pc.addEventListener('pointerdown', function (e) {
+        if (!photo.img) return;
+        try { pc.setPointerCapture(e.pointerId); } catch (_) {}
+        var p = ppos(e); photo.drag = { x0: p.x, y0: p.y }; photo.sel = null; pdraw();
+      });
+      pc.addEventListener('pointermove', function (e) {
+        if (!photo.drag) return;
+        var p = ppos(e), d = photo.drag;
+        photo.sel = { x: Math.min(d.x0, p.x), y: Math.min(d.y0, p.y), w: Math.abs(p.x - d.x0), h: Math.abs(p.y - d.y0) };
+        pdraw();
+      });
+      function endDrag() {
+        if (!photo.drag) return;
+        photo.drag = null;
+        if (photo.sel && (photo.sel.w < 24 || photo.sel.h < 12)) photo.sel = null;
+        pdraw();
+      }
+      pc.addEventListener('pointerup', endDrag);
+      pc.addEventListener('pointercancel', endDrag);
+    }
+
+    boot();
+  })();
+  </script>
 </body>
 </html>

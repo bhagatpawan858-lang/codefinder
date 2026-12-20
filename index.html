@@ -576,6 +576,10 @@
       border-radius: 4px;
     }
   
+.suggestion-item{flex-direction:column;align-items:flex-start;gap:5px}
+.suggestion-item .sug-code{white-space:nowrap}
+.suggestion-item .sug-meta{align-self:flex-start}
+
 
     /* ===== additions ===== */
     [hidden] { display: none !important; }
@@ -667,7 +671,7 @@
     <div class="search-section">
       <label for="beCodeInput" class="main-label">BE CODE</label>
       <div class="input-wrapper">
-        <input type="text" id="beCodeInput" class="be-input" placeholder="Enter Your BE Code" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+        <input type="text" id="beCodeInput" class="be-input" placeholder="BE Code বা Supplier Code লিখুন" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
         <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear">✕</button>
         <div id="suggestionsList" class="suggestions-list"></div>
       </div>
@@ -678,7 +682,7 @@
       <div class="grid-column">
         <div class="field-group"><div class="field-label">Supplier</div><div id="outSupplier" class="output-box empty-val">—</div></div>
         <div class="field-group"><div class="field-label">Supplier Code / Name</div><div id="outSupplierCode" class="output-box empty-val">—</div></div>
-        <div class="field-group"><div class="field-label">Supplier pdf Page</div><div id="outSupplierPdf" class="output-box empty-val">—</div></div>
+        <div class="field-group"><div class="field-label">Supplier Catalogue Page</div><div id="outSupplierPdf" class="output-box empty-val">—</div></div>
       </div>
       <div class="grid-column">
         <div class="field-group"><div class="field-label">Size</div><div id="outSize" class="output-box empty-val">—</div></div>
@@ -1088,20 +1092,24 @@
       var q = query.trim().toUpperCase();
       var nq = normalizeKey(query);
       if (!q) { suggestionsEl.classList.remove('open'); suggestionsEl.innerHTML = ''; currentMatches = []; activeIndex = -1; return; }
-      var starts = [], contains = [];
+      var exactSup = [], starts = [], supStarts = [], contains = [];
       for (var i = 0; i < CODE_DATA.length; i++) {
         var item = CODE_DATA[i];
         var codeUp = item.c.toUpperCase();
         var nk = normalizeKey(item.c);
-        if (codeUp.indexOf(q) === 0 || (nq && nk.indexOf(nq) === 0)) starts.push(item);
-        else if (codeUp.indexOf(q) >= 0 || (nq && nk.indexOf(nq) >= 0) || item.sc.toUpperCase().indexOf(q) >= 0) contains.push(item);
-        if (starts.length + contains.length >= 25) break;
+        var scUp = (item.sc || '').toUpperCase();
+        var sk = normalizeKey(item.sc || '');
+        if (nq && sk && sk === nq) exactSup.push(item);
+        else if (codeUp.indexOf(q) === 0 || (nq && nk.indexOf(nq) === 0)) starts.push(item);
+        else if (nq && sk && sk.indexOf(nq) === 0) supStarts.push(item);
+        else if (codeUp.indexOf(q) >= 0 || (nq && nk.indexOf(nq) >= 0) || scUp.indexOf(q) >= 0 || (nq && sk.indexOf(nq) >= 0)) contains.push(item);
       }
-      currentMatches = starts.concat(contains).slice(0, 20);
+      currentMatches = exactSup.concat(starts, supStarts, contains).slice(0, 30);
       activeIndex = -1;
       if (currentMatches.length === 0) { suggestionsEl.classList.remove('open'); suggestionsEl.innerHTML = ''; return; }
       suggestionsEl.innerHTML = currentMatches.map(function (item, idx) {
-        return '<div class="suggestion-item" data-index="' + idx + '"><span class="sug-code">' + esc(item.c) + '</span><span class="sug-meta">' + esc(item.s) + ' • ' + esc(item.sc) + '</span></div>';
+        var meta = [item.s, item.sc, item.sz, item.f].filter(function (x) { return x && String(x).trim(); }).join(' \u2022 ');
+        return '<div class="suggestion-item" data-index="' + idx + '"><span class="sug-code">' + esc(item.c) + '</span><span class="sug-meta">' + esc(meta) + '</span></div>';
       }).join('');
       suggestionsEl.classList.add('open');
       suggestionsEl.querySelectorAll('.suggestion-item').forEach(function (el) {
@@ -1126,6 +1134,22 @@
         var matched = normalizedCodeMap.get(normalizeKey(trimmedUpper));
         inputEl.value = matched.c; populateRecord(matched); suggestionsEl.classList.remove('open');
       } else {
+        var nqIn = normalizeKey(trimmedUpper);
+        if (nqIn.length >= 3) {
+          var exSup = CODE_DATA.filter(function (it) { return normalizeKey(it.sc || '') === nqIn; });
+          if (exSup.length === 1) {
+            var longer = CODE_DATA.some(function (it) { return it !== exSup[0] && normalizeKey(it.sc || '').indexOf(nqIn) === 0; });
+            if (!longer) {
+              inputEl.value = exSup[0].c; populateRecord(exSup[0]); suggestionsEl.classList.remove('open');
+              statusHintEl.textContent = 'Supplier code \u2192 BE Code: ' + exSup[0].c;
+              return;
+            }
+          } else if (exSup.length > 1) {
+            clearOutputs(exSup.length + ' \u099f\u09be \u09ae\u09bf\u09b2\u09c7\u099b\u09c7 \u2014 \u09a4\u09be\u09b2\u09bf\u0995\u09be \u09a5\u09c7\u0995\u09c7 \u09ac\u09c7\u099b\u09c7 \u09a8\u09bf\u09a8', '');
+            renderSuggestions(rawVal);
+            return;
+          }
+        }
         clearOutputs('Select from list or finish typing code...', '');
         renderSuggestions(rawVal);
       }
